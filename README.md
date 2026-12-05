@@ -30,3 +30,6 @@ La clave de firma NO está en este repositorio y nunca debe subirse. `build.sh` 
 
 ## Estado
 Probado solo en compilación y con los enlaces de las emisoras. Probar en teléfono real y con TalkBack.
+
+## Versión de Windows
+La versión de Windows está en la carpeta `windows/`. Mira `windows/LEEME.md`.
