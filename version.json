@@ -1,0 +1,8 @@
+{
+  "versionCode": 10,
+  "versionName": "1.9",
+  "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/OL-Producciones.apk",
+  "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/OL-Producciones.apk.b64",
+  "sha256": "4187f7713dcea11632b5670101d30637cd0d8517be20451bdbe53aec52e6f1ff",
+  "notas": "Ahora la app avisa cuando hay una versión nueva y se actualiza sola."
+}
