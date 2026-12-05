@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "1.11",
+  "versionCode": 14,
+  "versionName": "1.13",
   "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
   "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "8117cfb6961fcfca63d071ecfd9d0da0e5f3b51001b8993fa723c5a2b62d4a56",
-  "notas": "Ahora el lector de pantalla dice Ol Producciones."
+  "sha256": "7e7ef97af9df9c395410336f8afa369193efde04feea44491b0068dadbb3afa1",
+  "notas": "Tres emisoras nuevas, Buscar emisoras y Favoritos."
 }
