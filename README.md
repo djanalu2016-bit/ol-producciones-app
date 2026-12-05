@@ -1,4 +1,4 @@
-# OL Producciones, app de radio para Android
+# Ol Producciones, app de radio para Android
 
 App sencilla para escuchar emisoras en vivo. Hecha para usarse con TalkBack (lector de pantalla):
 botones grandes, etiquetas claras y estado anunciado en voz.
@@ -23,7 +23,7 @@ Todo está en una sola carpeta, sin subcarpetas:
 ## Cómo compilar (Linux o macOS, en una computadora)
 1. Instala JDK 17 y el Android SDK con `platforms;android-34` y `build-tools;34.0.0`.
 2. Ejecuta `SDK_ROOT=/ruta/al/sdk ./build.sh`
-3. El APK queda en esta carpeta como `OL-Producciones.apk`.
+3. El APK queda en esta carpeta como `Ol-Producciones.apk`.
 
 ## Clave de firma
 La clave de firma NO está en este repositorio y nunca debe subirse. `build.sh` crea una nueva en `~/.ol-producciones/` la primera vez. Un APK firmado con otra clave no se instala encima de uno firmado con una clave distinta: hay que desinstalar el anterior primero.
@@ -31,5 +31,10 @@ La clave de firma NO está en este repositorio y nunca debe subirse. `build.sh` 
 ## Estado
 Probado solo en compilación y con los enlaces de las emisoras. Probar en teléfono real y con TalkBack.
 
-## Versión de Windows
-La versión de Windows está en la carpeta `windows/`. Mira `windows/LEEME.md`.
+## Agregar emisoras dentro de la app (v1.8)
+Botón "Agregar emisora": pide nombre y enlace, con los botones "Copiar enlace" y "Pegar enlace". "Quitar una emisora que agregué" quita solo las agregadas por el usuario. Usan el mismo reproductor de baja latencia.
+
+## Actualización automática (v1.9)
+Al abrir la app (y con el botón "Buscar actualización") se lee `version.json` de este repositorio. Si hay una versión más nueva, la app pregunta "¿Quieres actualizar ahora?"; si se acepta, descarga el APK, comprueba su huella SHA-256 contra `version.json` y se la entrega al instalador de Android, que pide confirmación. Android solo acepta la actualización si está firmada con la misma clave que la app instalada, y la clave de firma nunca se publica.
+La primera vez Android pide permitir "Instalar apps desconocidas" a Ol Producciones.
+Para publicar: `python make-version.py Ol-Producciones.apk 1.10 11 "novedades"`, y subir `version.json` y el APK (como archivo adjunto de una Release llamado `Ol-Producciones.apk`, o el archivo `Ol-Producciones.apk.b64` en la raíz).
