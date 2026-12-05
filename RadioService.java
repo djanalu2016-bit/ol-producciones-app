@@ -75,7 +75,7 @@ public class RadioService extends Service {
         Intent s = new Intent(this, RadioService.class).setAction(ACTION_STOP);
         PendingIntent stop = PendingIntent.getService(this, 1, s, PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, ch) : new Notification.Builder(this);
-        return b.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("O L Producciones")
+        return b.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Ol Producciones")
             .setContentText(text).setContentIntent(open).setOngoing(true)
             .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_pause, "Detener", stop).build()).build();
     }
