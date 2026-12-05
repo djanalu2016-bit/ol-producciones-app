@@ -60,6 +60,14 @@ public class MainActivity extends Activity implements RadioService.Listener {
         stopBtn = bigButton("Detener la radio", "#B3261E", "#FFFFFF");
         stopBtn.setOnClickListener(v -> { startService(new Intent(this, RadioService.class).setAction(RadioService.ACTION_STOP)); });
         root.addView(stopBtn);
+        Button favBtn = bigButton("Favoritos", "#FFFFFF", "#0F1E3D");
+        favBtn.setContentDescription("Favoritos. Elegir cuáles emisoras son favoritas.");
+        favBtn.setOnClickListener(v -> favDialog());
+        root.addView(favBtn);
+        Button searchBtn = bigButton("Buscar emisoras", "#FFFFFF", "#0F1E3D");
+        searchBtn.setContentDescription("Buscar emisoras nuevas en internet");
+        searchBtn.setOnClickListener(v -> searchDialog());
+        root.addView(searchBtn);
         Button addBtn = bigButton("Agregar emisora", "#FFFFFF", "#0F1E3D");
         addBtn.setOnClickListener(v -> addDialog());
         root.addView(addBtn);
@@ -162,6 +170,19 @@ public class MainActivity extends Activity implements RadioService.Listener {
         return bt;
     }
 
+    private Set<String> favs() {
+        Set<String> f = new HashSet<>();
+        try { JSONArray a = new JSONArray(prefs().getString("favs", "[]")); for (int i = 0; i < a.length(); i++) f.add(a.getString(i)); } catch (Exception e) { }
+        return f;
+    }
+    private void saveFavs(Set<String> f) { prefs().edit().putString("favs", new JSONArray(f).toString()).apply(); }
+    private boolean isFav(String name) { return favs().contains(name); }
+    private void setFav(String name, boolean on) {
+        Set<String> f = favs(); if (on) f.add(name); else f.remove(name); saveFavs(f);
+        String m = on ? name + " agregada a favoritas. Ahora está al principio de la lista." : name + " quitada de favoritas.";
+        render(); status.setText(m);
+    }
+
     private SharedPreferences prefs() { return getSharedPreferences("olp", MODE_PRIVATE); }
 
     private void loadStations() {
@@ -196,14 +217,40 @@ public class MainActivity extends Activity implements RadioService.Listener {
 
     private void render() {
         list.removeAllViews(); buttons.clear();
-        for (final String[] s : stations) {
+        Set<String> f = favs();
+        List<String[]> fav = new ArrayList<>(), rest = new ArrayList<>();
+        for (String[] s : stations) (f.contains(s[0]) ? fav : rest).add(s);
+        if (!fav.isEmpty()) { list.addView(heading("Favoritas")); addButtons(fav); list.addView(heading("Otras emisoras")); }
+        addButtons(rest);
+        refresh(RadioService.currentName, RadioService.state);
+    }
+
+    private TextView heading(String t) {
+        TextView h = new TextView(this);
+        h.setText(t); h.setTextSize(20); h.setTextColor(Color.parseColor("#F7C948")); h.setTypeface(Typeface.DEFAULT_BOLD);
+        h.setPadding(0, dp(16), 0, 0); h.setAccessibilityHeading(true);
+        return h;
+    }
+
+    private void addButtons(List<String[]> items) {
+        for (final String[] s : items) {
             final Button bt = bigButton("", "#F7C948", "#0F1E3D");
             bt.setTypeface(Typeface.DEFAULT_BOLD);
             if (s[1].isEmpty()) { bt.setEnabled(false); }
             bt.setOnClickListener(v -> toggle(s));
+            final int actFav = View.generateViewId();
+            bt.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+                @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
+                    super.onInitializeAccessibilityNodeInfo(host, info);
+                    info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(actFav, isFav(s[0]) ? "Quitar de favoritas" : "Marcar como favorita"));
+                }
+                @Override public boolean performAccessibilityAction(View host, int action, Bundle args) {
+                    if (action == actFav) { setFav(s[0], !isFav(s[0])); return true; }
+                    return super.performAccessibilityAction(host, action, args);
+                }
+            });
             list.addView(bt); buttons.put(s[0], bt);
         }
-        refresh(RadioService.currentName, RadioService.state);
     }
 
     private void toggle(String[] s) {
@@ -229,6 +276,7 @@ public class MainActivity extends Activity implements RadioService.Listener {
             if (s[1].isEmpty()) { bt.setText(s[0] + ", enlace pendiente"); bt.setContentDescription(s[0] + ", enlace pendiente, no disponible"); }
             else if (cur) { bt.setText(s[0] + (st.equals("playing") ? " (sonando)" : " (conectando)")); bt.setContentDescription(s[0] + (st.equals("playing") ? ", sonando. Toca para detener." : ", conectando. Toca para detener.")); }
             else { bt.setText(s[0]); bt.setContentDescription("Reproducir " + s[0]); }
+            if (!s[1].isEmpty() && isFav(s[0])) bt.setContentDescription(bt.getContentDescription() + ", favorita");
         }
         stopBtn.setContentDescription("Detener la radio");
     }
@@ -241,6 +289,86 @@ public class MainActivity extends Activity implements RadioService.Listener {
         EditText e = new EditText(this);
         e.setHint(hint); e.setContentDescription(desc); e.setTextSize(20); e.setSingleLine(true);
         return e;
+    }
+
+    /** Devuelve null si se agregó, o el motivo si no. */
+    String addCore(String name, String url) {
+        name = name == null ? "" : name.trim(); url = url == null ? "" : url.trim();
+        if (name.isEmpty() || !(url.startsWith("https://") || url.startsWith("http://"))) return "No se guardó. Falta el nombre o el enlace no es válido.";
+        for (String[] s : stations) {
+            if (s[0].equalsIgnoreCase(name)) return "Ya existe una emisora con ese nombre. No se guardó.";
+            if (s[1].equals(url)) return "Esa emisora ya está en tu lista, como " + s[0] + ". No se guardó.";
+        }
+        stations.add(new String[]{name, url, "1"}); saveUser(); render();
+        return null;
+    }
+
+    private void favDialog() {
+        final String[] names = new String[stations.size()]; final boolean[] on = new boolean[names.length];
+        Set<String> f = favs();
+        for (int i = 0; i < names.length; i++) { names[i] = stations.get(i)[0]; on[i] = f.contains(names[i]); }
+        new AlertDialog.Builder(this).setTitle("Favoritos. Marca las emisoras favoritas")
+            .setMultiChoiceItems(names, on, (d, w, c) -> on[w] = c)
+            .setPositiveButton("Guardar", (d, w) -> {
+                Set<String> n = new HashSet<>(); int k = 0;
+                for (int i = 0; i < names.length; i++) if (on[i]) { n.add(names[i]); k++; }
+                saveFavs(n); render();
+                status.setText(k == 0 ? "No hay favoritas. Todas las emisoras están en la lista normal." : k + (k == 1 ? " favorita guardada" : " favoritas guardadas") + ". Están al principio de la lista.");
+            }).setNegativeButton("Cancelar", null).show();
+    }
+
+    private void searchDialog() {
+        final LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(dp(20), dp(10), dp(20), 0);
+        final EditText q = field("Nombre de la emisora a buscar", "Nombre de la emisora a buscar");
+        q.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        final Button go = new Button(this); go.setText("Buscar"); go.setAllCaps(false); go.setTextSize(20); go.setMinHeight(dp(72)); go.setMinimumHeight(dp(72));
+        go.setContentDescription("Buscar emisoras con ese nombre");
+        final TextView st = new TextView(this); st.setTextSize(18); st.setPadding(0, dp(8), 0, dp(8));
+        st.setText("Escribe parte del nombre y toca Buscar.");
+        st.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        final ListView lv = new ListView(this);
+        lv.setLayoutParams(new LinearLayout.LayoutParams(-1, dp(300)));
+        l.addView(q); l.addView(go); l.addView(st); l.addView(lv);
+        final List<Directory.Hit> hits = new ArrayList<>();
+        final ArrayAdapter<Directory.Hit> ad = new ArrayAdapter<Directory.Hit>(this, android.R.layout.simple_list_item_1, hits) {
+            @Override public View getView(int pos, View cv, ViewGroup parent) {
+                TextView t = (TextView) super.getView(pos, cv, parent);
+                Directory.Hit h = getItem(pos);
+                t.setText(h.label); t.setTextSize(18); t.setMinHeight(dp(72));
+                t.setContentDescription("Agregar " + h.label);
+                return t;
+            }
+        };
+        lv.setAdapter(ad);
+        final AlertDialog dlg = new AlertDialog.Builder(this).setTitle("Buscar emisoras").setView(l).setNegativeButton("Cerrar", null).create();
+        final Runnable[] doSearch = new Runnable[1];
+        doSearch[0] = () -> {
+            final String text = q.getText().toString().trim();
+            if (text.length() < 2) { String m = "Escribe al menos 2 letras del nombre."; st.setText(m); return; }
+            st.setText("Buscando, espera un momento."); go.setEnabled(false); hits.clear(); ad.notifyDataSetChanged();
+            new Thread(() -> {
+                Directory.Result r = null; String err = null;
+                try { r = Directory.search(text); } catch (Exception e) { err = e.getMessage() == null ? "error" : e.getMessage(); }
+                final Directory.Result fr = r; final String ferr = err;
+                runOnUiThread(() -> {
+                    go.setEnabled(true);
+                    if (ferr != null) { st.setText("No se pudo buscar. Revisa tu internet e intenta de nuevo."); return; }
+                    hits.addAll(fr.hits); ad.notifyDataSetChanged();
+                    if (hits.isEmpty()) st.setText("No se encontró ninguna emisora con ese nombre en el directorio. Prueba con una sola palabra, o usa Agregar emisora y pega el enlace.");
+                    else st.setText(fr.note + "Se encontraron " + hits.size() + " emisoras. Toca una para agregarla a tu lista.");
+                });
+            }).start();
+        };
+        go.setOnClickListener(v -> doSearch[0].run());
+        q.setOnEditorActionListener((v, a, e) -> { doSearch[0].run(); return true; });
+        lv.setOnItemClickListener((p, v, pos, id) -> {
+            Directory.Hit h = hits.get(pos);
+            String err = addCore(h.name, h.url);
+            String m = err != null ? err : "Emisora " + h.name + " agregada a tu lista. Está al final de la lista de emisoras.";
+            st.setText(m); Toast.makeText(this, m, Toast.LENGTH_LONG).show();
+            if (err == null) status.setText(m);
+        });
+        dlg.show();
     }
 
     private void addDialog() {
@@ -291,7 +419,7 @@ public class MainActivity extends Activity implements RadioService.Listener {
         for (int i = 0; i < names.length; i++) names[i] = mine.get(i)[0];
         new AlertDialog.Builder(this).setTitle("Quitar emisora").setItems(names, (d, w) -> {
             String[] s = mine.get(w);
-            stations.remove(s); saveUser(); render();
+            stations.remove(s); saveUser(); Set<String> ff = favs(); ff.remove(s[0]); saveFavs(ff); render();
             status.setText("Emisora " + s[0] + " quitada.");
         }).setNegativeButton("Cancelar", null).show();
     }
