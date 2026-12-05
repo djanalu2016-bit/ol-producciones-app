@@ -38,3 +38,6 @@ Botón "Agregar emisora": pide nombre y enlace, con los botones "Copiar enlace" 
 Al abrir la app (y con el botón "Buscar actualización") se lee `version.json` de este repositorio. Si hay una versión más nueva, la app pregunta "¿Quieres actualizar ahora?"; si se acepta, descarga el APK, comprueba su huella SHA-256 contra `version.json` y se la entrega al instalador de Android, que pide confirmación. Android solo acepta la actualización si está firmada con la misma clave que la app instalada, y la clave de firma nunca se publica.
 La primera vez Android pide permitir "Instalar apps desconocidas" a Ol Producciones.
 Para publicar: `python make-version.py Ol-Producciones.apk 1.10 11 "novedades"`, y subir `version.json` y el APK (como archivo adjunto de una Release llamado `Ol-Producciones.apk`, o el archivo `Ol-Producciones.apk.b64` en la raíz).
+
+## Buscar emisoras y favoritos (v1.13)
+"Buscar emisoras" consulta el directorio abierto radio-browser.info (solo MP3 y AAC); al tocar un resultado se agrega a la lista. "Favoritos" permite marcar emisoras; las favoritas salen primero. En cada emisora, TalkBack ofrece la acción "Marcar como favorita".
