@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <AssemblyName>OlProducciones</AssemblyName>
+    <RootNamespace>OLProducciones</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.6.0</Version>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Product>Ol Producciones</Product>
+    <Company>Ol Producciones</Company>
+    <Platforms>AnyCPU</Platforms>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="instalador\**" />
+    <EmbeddedResource Remove="instalador\**" />
+    <None Remove="instalador\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="NLayer.NAudioSupport" Version="1.4.0" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Speech" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="estaciones.txt" LogicalName="estaciones.txt" />
+    <EmbeddedResource Include="reflexiones.txt" LogicalName="reflexiones.txt" />
+    <Content Include="estaciones.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="reflexiones.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
