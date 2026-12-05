@@ -32,3 +32,6 @@ Botón "Agregar emisora" con "Copiar enlace" y "Pegar enlace"; las agregadas se 
 
 ## Orden y búsqueda (v1.2)
 La lista se ordena alfabéticamente por nombre de emisora. El botón "Buscar emisoras" consulta el directorio abierto radio-browser.info (solo MP3 y AAC) y permite agregar resultados a la lista del usuario.
+
+## Favoritas (v1.7)
+Control+D o el botón "Favorita" marcan o quitan la emisora seleccionada. Las favoritas salen primero, luego el resto en orden alfabético. Se guardan en `%APPDATA%\OlProducciones\ajustes.txt`.
