@@ -36,7 +36,7 @@ public class MainActivity extends Activity implements RadioService.Listener {
         root.setPadding(dp(16), dp(24), dp(16), dp(24));
         sv.addView(root);
         TextView title = new TextView(this);
-        title.setText("OL Producciones"); title.setContentDescription("O L Producciones");
+        title.setText("Ol Producciones"); title.setContentDescription("Ol Producciones");
         title.setTextSize(30); title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setTextColor(Color.parseColor("#F7C948"));
         title.setAccessibilityHeading(true);
@@ -60,6 +60,15 @@ public class MainActivity extends Activity implements RadioService.Listener {
         stopBtn = bigButton("Detener la radio", "#B3261E", "#FFFFFF");
         stopBtn.setOnClickListener(v -> { startService(new Intent(this, RadioService.class).setAction(RadioService.ACTION_STOP)); });
         root.addView(stopBtn);
+        Button addBtn = bigButton("Agregar emisora", "#FFFFFF", "#0F1E3D");
+        addBtn.setOnClickListener(v -> addDialog());
+        root.addView(addBtn);
+        Button delBtn = bigButton("Quitar una emisora que agregué", "#FFFFFF", "#0F1E3D");
+        delBtn.setOnClickListener(v -> removeDialog());
+        root.addView(delBtn);
+        Button updBtn = bigButton("Buscar actualización", "#FFFFFF", "#0F1E3D");
+        updBtn.setOnClickListener(v -> Updater.check(this, false));
+        root.addView(updBtn);
         Switch sw = new Switch(this);
         sw.setText("Leer una reflexión al abrir la app");
         sw.setTextSize(20); sw.setTextColor(Color.WHITE);
@@ -76,6 +85,19 @@ public class MainActivity extends Activity implements RadioService.Listener {
         loadStations();
         loadReflections();
         render();
+        Updater.ui = new Updater.UI() {
+            public void say(String m) { status.setText(m); }
+            public void ask(String t, String m, String yes, final Runnable onYes) {
+                AlertDialog d = new AlertDialog.Builder(MainActivity.this).setTitle(t).setMessage(m)
+                    .setPositiveButton(yes, (dd, w) -> onYes.run()).setNegativeButton("Ahora no", null).show();
+                d.getWindow().getDecorView().announceForAccessibility(t + ". " + m);
+            }
+            public void info(String t, String m) {
+                new AlertDialog.Builder(MainActivity.this).setTitle(t).setMessage(m).setPositiveButton("Aceptar", null).show();
+            }
+            public void confirm(Intent c) { try { startActivity(c); } catch (Exception e) { } }
+        };
+        if (b == null) Updater.check(this, true);
     }
 
     private void loadReflections() {
@@ -155,7 +177,7 @@ public class MainActivity extends Activity implements RadioService.Listener {
                 stations.add(new String[]{o.getString("name"), o.optString("url", ""), "0"});
             }
         } catch (Exception e) { }
-        if (false) try {
+        try {
             JSONArray a = new JSONArray(prefs().getString("user", "[]"));
             for (int i = 0; i < a.length(); i++) {
                 JSONObject o = a.getJSONObject(i);
@@ -227,6 +249,26 @@ public class MainActivity extends Activity implements RadioService.Listener {
         final EditText u = field("Enlace de la emisora, que empiece con https", "Enlace de la emisora, que empiece con https");
         u.setInputType(android.text.InputType.TYPE_TEXT_VARIATION_URI);
         l.addView(n); l.addView(u);
+        Button cp = new Button(this); cp.setText("Copiar enlace"); cp.setAllCaps(false); cp.setTextSize(20); cp.setMinHeight(dp(72)); cp.setMinimumHeight(dp(72));
+        cp.setContentDescription("Copiar enlace. Copia lo que escribiste en el campo del enlace.");
+        cp.setOnClickListener(v -> {
+            String t = u.getText().toString().trim();
+            if (t.isEmpty()) { String m = "No hay enlace para copiar. El campo del enlace está vacío."; Toast.makeText(this, m, Toast.LENGTH_LONG).show(); v.announceForAccessibility(m); return; }
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("enlace", t));
+            String m = "Enlace copiado."; Toast.makeText(this, m, Toast.LENGTH_SHORT).show(); v.announceForAccessibility(m);
+        });
+        Button ps = new Button(this); ps.setText("Pegar enlace"); ps.setAllCaps(false); ps.setTextSize(20); ps.setMinHeight(dp(72)); ps.setMinimumHeight(dp(72));
+        ps.setContentDescription("Pegar enlace. Pone en el campo del enlace lo último que copiaste.");
+        ps.setOnClickListener(v -> {
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            String t = "";
+            try { if (cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) { CharSequence c = cm.getPrimaryClip().getItemAt(0).coerceToText(this); if (c != null) t = c.toString().trim(); } } catch (Exception e) { }
+            if (t.isEmpty()) { String m = "No hay nada copiado para pegar."; Toast.makeText(this, m, Toast.LENGTH_LONG).show(); v.announceForAccessibility(m); return; }
+            u.setText(t); u.setSelection(t.length());
+            String m = "Enlace pegado."; Toast.makeText(this, m, Toast.LENGTH_SHORT).show(); v.announceForAccessibility(m);
+        });
+        l.addView(cp); l.addView(ps);
         new AlertDialog.Builder(this).setTitle("Agregar emisora").setView(l)
             .setPositiveButton("Guardar", (d, w) -> {
                 String name = n.getText().toString().trim(), url = u.getText().toString().trim();
