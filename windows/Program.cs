@@ -42,7 +42,7 @@ namespace OLProducciones
         SpeechSynthesizer synth;
         ListBox lb; Button btnPlay, btnStop; TextBox status, reflectionBox; CheckBox cbRef, cbVoice;
         System.Windows.Forms.Timer reflTimer;
-        Button btnAdd, btnDel, btnSearch;
+        Button btnAdd, btnDel, btnSearch, btnFav;
         readonly HashSet<string> mine = new HashSet<string>();
         string MinePath { get { return Path.Combine(Path.GetDirectoryName(settingsPath), "mis-emisoras.txt"); } }
 
@@ -83,7 +83,7 @@ namespace OLProducciones
             var lblLb = new Label { Text = "Emisoras", AutoSize = true, Margin = new Padding(0, 8, 0, 0) };
             panel.Controls.Add(lblLb);
             lb = new ListBox { Height = 260, Dock = DockStyle.Top, AccessibleName = "Emisoras", IntegralHeight = false };
-            foreach (var s in stations) lb.Items.Add(s.Name);
+            foreach (var s in stations) lb.Items.Add(ItemText(s));
             if (lb.Items.Count > 0) lb.SelectedIndex = 0;
             lb.KeyDown += (o, e) => { if (e.KeyCode == Keys.Enter) { e.Handled = e.SuppressKeyPress = true; Toggle(); } };
             lb.DoubleClick += (o, e) => Toggle();
@@ -96,6 +96,9 @@ namespace OLProducciones
             btnStop.Click += (o, e) => player.Stop();
             panel.Controls.Add(btnStop);
 
+            btnFav = new Button { Text = "Favorita: marcar o quitar la emisora seleccionada", AutoSize = true, MinimumSize = new Size(0, 56), Dock = DockStyle.Top, AccessibleName = "Favorita. Marcar o quitar de favoritas la emisora seleccionada. Atajo Control D." };
+            btnFav.Click += (o, e) => ToggleFav();
+            panel.Controls.Add(btnFav);
             btnSearch = new Button { Text = "Buscar emisoras", AutoSize = true, MinimumSize = new Size(0, 56), Dock = DockStyle.Top, AccessibleName = "Buscar emisoras nuevas en internet" };
             btnSearch.Click += (o, e) => SearchStations();
             panel.Controls.Add(btnSearch);
@@ -114,12 +117,12 @@ namespace OLProducciones
             panel.Controls.Add(cbVoice);
 
             // orden de tabulacion: emisoras primero
-            lb.TabIndex = 0; btnPlay.TabIndex = 1; btnStop.TabIndex = 2; status.TabIndex = 3; reflectionBox.TabIndex = 4; cbRef.TabIndex = 7; cbVoice.TabIndex = 8; btnSearch.TabIndex = 5; btnAdd.TabIndex = 6; btnDel.TabIndex = 9;
+            lb.TabIndex = 0; btnPlay.TabIndex = 1; btnStop.TabIndex = 2; status.TabIndex = 3; reflectionBox.TabIndex = 11; cbRef.TabIndex = 7; cbVoice.TabIndex = 8; btnFav.TabIndex = 4; btnSearch.TabIndex = 5; btnAdd.TabIndex = 6; btnDel.TabIndex = 9;
 
             try { synth = new SpeechSynthesizer(); synth.SetOutputToDefaultAudioDevice(); try { synth.SelectVoiceByHints(VoiceGender.NotSet, VoiceAge.NotSet, 0, new CultureInfo("es-ES")); } catch { } } catch { synth = null; }
 
             player.StateChanged += (st, name) => { try { BeginInvoke((Action)(() => OnState(st, name))); } catch { } };
-            KeyDown += (o, e) => { if (e.KeyCode == Keys.Escape) { player.Stop(); e.Handled = true; } };
+            KeyDown += (o, e) => { if (e.KeyCode == Keys.Escape) { player.Stop(); e.Handled = true; } else if (e.Control && e.KeyCode == Keys.D) { e.Handled = e.SuppressKeyPress = true; ToggleFav(); } };
             FormClosing += (o, e) => { player.Stop(); try { synth?.Dispose(); } catch { } };
             Shown += (o, e) => { lb.Focus(); StartReflection(); };
         }
@@ -197,18 +200,34 @@ namespace OLProducciones
             return null;
         }
 
+        HashSet<string> FavSet() { return new HashSet<string>(Get("favoritas", "").Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries)); }
+        string ItemText(Station x) { return FavSet().Contains(x.Name) ? x.Name + ", favorita" : x.Name; }
+
+        void ToggleFav()
+        {
+            int i = lb.SelectedIndex;
+            if (i < 0 || i >= stations.Count) { ShowStatus("Elige primero una emisora en la lista."); return; }
+            string n = stations[i].Name; var fv = FavSet();
+            bool on = !fv.Contains(n);
+            if (on) fv.Add(n); else fv.Remove(n);
+            Set("favoritas", string.Join("|", fv.ToArray()));
+            SortStations(); RebuildList(n);
+            ShowStatus(on ? n + " agregada a favoritas. Ahora está al principio de la lista." : n + " quitada de favoritas. Vuelve a su lugar en orden alfabético.");
+        }
+
         void SortStations()
         {
             var cmp = CultureInfo.GetCultureInfo("es-ES").CompareInfo;
             var sorted = stations.OrderBy(x => x.Name, Comparer<string>.Create((a, b) => cmp.Compare(a, b, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace | CompareOptions.IgnoreSymbols))).ToList();
-            stations.Clear(); stations.AddRange(sorted);
+            var fv = FavSet();
+            stations.Clear(); stations.AddRange(sorted.Where(x => fv.Contains(x.Name))); stations.AddRange(sorted.Where(x => !fv.Contains(x.Name)));
         }
 
         void RebuildList(string select)
         {
             if (lb == null) return;
             lb.Items.Clear();
-            foreach (var x in stations) lb.Items.Add(x.Name);
+            foreach (var x in stations) lb.Items.Add(ItemText(x));
             int i = stations.FindIndex(x => x.Name == select);
             if (i >= 0) lb.SelectedIndex = i; else if (lb.Items.Count > 0) lb.SelectedIndex = 0;
             lb.Focus();
@@ -228,7 +247,7 @@ namespace OLProducciones
             if (!mine.Contains(s.Name)) { ShowStatus("Esa emisora viene con la app y no se puede quitar. Solo se quitan las que agregaste tú."); return; }
             if (MessageBox.Show(this, "¿Quitar la emisora " + s.Name + "?", "Quitar emisora", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
             if (player.Current == s.Name) player.Stop();
-            stations.RemoveAt(i); mine.Remove(s.Name); SaveMine(); RebuildList(i < stations.Count ? stations[i].Name : (stations.Count > 0 ? stations[stations.Count - 1].Name : ""));
+            var fv2 = FavSet(); fv2.Remove(s.Name); Set("favoritas", string.Join("|", fv2.ToArray())); stations.RemoveAt(i); mine.Remove(s.Name); SaveMine(); RebuildList(i < stations.Count ? stations[i].Name : (stations.Count > 0 ? stations[stations.Count - 1].Name : ""));
             ShowStatus("Emisora " + s.Name + " quitada.");
         }
 
