@@ -15,3 +15,6 @@ Radio Toquilla Plus|https://one.cloudstreaming.eu/proxy/radiomalchingui/stream
 Radio Cristo del Consuelo|https://stream.zeno.fm/qxhr822pq7zuv
 La Voz de Crucita|https://stream2.mcvhost.com/lavozdecrucita/
 Radio Centro Stereo Digital|https://stream.zeno.fm/z3h4kaa6n98uv
+Radio Paz y Bien|https://s7.myradiostream.com/59906/listen.mp3
+Radio Centro Ambato 91.7 FM|https://dattavolt.com/8080/stream
+Radio Caracol Ambato 91.3 FM|https://rr5100.globalhost1.com:8122/stream
