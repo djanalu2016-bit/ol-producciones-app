@@ -1,0 +1,17 @@
+# Una emisora por línea: Nombre|enlace directo al audio (https, MP3 o AAC)
+# Las líneas que empiezan con # se ignoran. Guarda el archivo y abre la app de nuevo.
+ASHX|https://s1.jcbroadcast.org/listen/ashx/radio.mp3
+Región Latina|https://jcbroadcast.org:8000/regionlatina
+Radio Atómica|https://radioatomica.net/live/
+Límite FM Nacional|https://radio.serviciosderadio.com/listen/limite_fm/radio.mp3
+Límite FM Guadalajara|https://radio.serviciosderadio.com/listen/limite_fm_guadalajara/radio.mp3
+Onda Digital FM Costa Rica|https://radio.serviciosderadio.com/listen/onda_digital_fm_costa_rica/radio.aac
+Onda Digital FM Guadalajara|https://radio.serviciosderadio.com/listen/onda_digital_fm_guadalajara/radio.mp3
+Onda Digital FM Nacional|https://radio.serviciosderadio.com/listen/onda_digital_fm/radio.mp3
+La Más Querida|https://streamtotal.net/proxy/querida/stream
+Quiteña Stereo|https://streamtotal.net/proxy/wilson/stream
+Vanidad Plus|https://one.cloudstreaming.eu/proxy/vanidadfm/stream
+Radio Toquilla Plus|https://one.cloudstreaming.eu/proxy/radiomalchingui/stream
+Radio Cristo del Consuelo|https://stream.zeno.fm/qxhr822pq7zuv
+La Voz de Crucita|https://stream2.mcvhost.com/lavozdecrucita/
+Radio Centro Stereo Digital|https://stream.zeno.fm/z3h4kaa6n98uv
