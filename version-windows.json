@@ -1,0 +1,7 @@
+{
+  "versionName": "1.11.0",
+  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Instalar-Ol-Producciones.exe",
+  "installer_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Instalar-Ol-Producciones.exe.b64",
+  "sha256": "f7883edfbf8e395d8cc3b3dc0ec4b25cfdb364368cff6d02a0e9a32c80f76bf8",
+  "notas": "Instalador automático, sin preguntas ni términos. Licencia Todos los derechos reservados."
+}
