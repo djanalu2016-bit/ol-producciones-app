@@ -1,7 +1,7 @@
 {
-  "versionName": "1.11.1",
+  "versionName": "1.12.0",
   "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Instalar-Ol-Producciones.exe",
   "installer_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Instalar-Ol-Producciones.exe.b64",
-  "sha256": "0f86b1fb8d0e77faa052cd14d7602cc8c1359c7ec80289c9964b535bdce2ce67",
-  "notas": "El instalador ya no lleva ningun archivo comprimido dentro: es un solo .exe que instala solo, sin ventana de extraccion. Se agrega el abridor de enlaces en modo privado."
+  "sha256": "571004d22abb922133ade420460e520bc3a93faf18f92fa59888bb31c47ac8d8",
+  "notas": "Nueva emisora: Radio Sarape."
 }
