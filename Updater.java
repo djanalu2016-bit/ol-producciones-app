@@ -30,6 +30,7 @@ public class Updater {
 
     public static volatile UI ui;
     static volatile boolean busy = false;
+    static volatile boolean bg = false; // instalacion iniciada por la comprobacion automatica, sin pantalla abierta
 
     public static class Info { int code; String name, apk, b64, sha, notes; }
 
@@ -125,10 +126,11 @@ public class Updater {
         }).start();
     }
 
-    static void install(Activity act, File f) throws IOException {
+    static void install(Context act, File f) throws IOException {
         PackageInstaller pi = act.getPackageManager().getPackageInstaller();
         PackageInstaller.SessionParams sp = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         sp.setAppPackageName(act.getPackageName());
+        if (Build.VERSION.SDK_INT >= 31) { try { sp.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED); } catch (Throwable t) { } }
         int id = pi.createSession(sp);
         PackageInstaller.Session s = pi.openSession(id);
         OutputStream os = s.openWrite("update.apk", 0, f.length());
@@ -148,14 +150,68 @@ public class Updater {
         if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             Intent c = (Intent) intent.getParcelableExtra(Intent.EXTRA_INTENT);
             if (c == null) return;
-            if (u != null) { u.say("Android va a pedir tu confirmación para instalar. Toca Instalar o Actualizar."); u.confirm(c); }
+            if (bg) { notifyUser(ctx, "Actualización lista", "Toca aquí para instalar la nueva versión de Ol Producciones. Android pide una confirmación.", c); }
+            else if (u != null) { u.say("Android va a pedir tu confirmación para instalar. Toca Instalar o Actualizar."); u.confirm(c); }
             else { c.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); ctx.startActivity(c); }
         } else if (st == PackageInstaller.STATUS_SUCCESS) {
-            busy = false;
+            busy = false; bg = false;
         } else {
             busy = false;
+            boolean wasBg = bg; bg = false;
+            if (wasBg) return;
             if (st == PackageInstaller.STATUS_FAILURE_ABORTED) { if (u != null) u.info("Actualización cancelada", "No se instaló. Tu app sigue igual. Puedes volver a intentarlo con Buscar actualización."); }
             else if (u != null) u.info("No se pudo instalar", "Android no pudo instalar la actualización. Tu app sigue igual.");
         }
+    }
+
+    static void notifyUser(Context ctx, String title, String text, Intent target) {
+        try {
+            android.app.NotificationManager nm = (android.app.NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+            String ch = "olp_update";
+            if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(ch) == null)
+                nm.createNotificationChannel(new android.app.NotificationChannel(ch, "Actualizaciones", android.app.NotificationManager.IMPORTANCE_DEFAULT));
+            PendingIntent pi = PendingIntent.getActivity(ctx, 77, target, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
+            android.app.Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new android.app.Notification.Builder(ctx, ch) : new android.app.Notification.Builder(ctx);
+            b.setSmallIcon(android.R.drawable.stat_sys_download_done).setContentTitle(title).setContentText(text)
+                .setStyle(new android.app.Notification.BigTextStyle().bigText(text)).setContentIntent(pi).setAutoCancel(true);
+            nm.notify(77, b.build());
+        } catch (Exception e) { }
+    }
+
+    /** Comprobacion automatica (cada 1 a 1,5 h, sin abrir la app). No actualiza mientras suena la radio. */
+    static void background(Context ctx) {
+        if (busy) return;
+        if (RadioService.state.equals("playing") || RadioService.state.equals("loading")) return;
+        try {
+            JSONObject j = new JSONObject(httpGet(VERSION_URL + "?t=" + System.currentTimeMillis()));
+            Info info = new Info();
+            info.code = j.getInt("versionCode"); info.name = j.optString("versionName", "");
+            info.apk = j.optString("apk_url", ""); info.b64 = j.optString("apk_b64_url", "");
+            info.sha = j.optString("sha256", "").toLowerCase(); info.notes = j.optString("notas", "");
+            if (info.code <= installedCode(ctx)) return;
+            if (Build.VERSION.SDK_INT >= 26 && !ctx.getPackageManager().canRequestPackageInstalls()) {
+                android.content.SharedPreferences sp = ctx.getSharedPreferences("olp", Context.MODE_PRIVATE);
+                if (sp.getInt("avisado_code", 0) != info.code) {
+                    sp.edit().putInt("avisado_code", info.code).apply();
+                    notifyUser(ctx, "Hay una versión nueva de Ol Producciones", "Abre la app y toca Buscar actualización. La primera vez Android pide un permiso.", ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName()));
+                }
+                return;
+            }
+            busy = true; bg = true;
+            byte[] apk = null;
+            if (!info.apk.isEmpty()) { try { apk = httpBytes(info.apk, MAX_BYTES); } catch (Exception e) { apk = null; } }
+            if (apk == null && !info.b64.isEmpty()) {
+                byte[] t = httpBytes(info.b64, MAX_BYTES * 2);
+                apk = Base64.decode(new String(t, "US-ASCII").replaceAll("\\s", ""), Base64.DEFAULT);
+            }
+            if (apk == null) throw new IOException("no se pudo descargar");
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            StringBuilder sb = new StringBuilder();
+            for (byte b : md.digest(apk)) sb.append(String.format("%02x", b));
+            if (info.sha.isEmpty() || !sb.toString().equals(info.sha)) throw new IOException("verificación fallida");
+            File f = new File(ctx.getCacheDir(), "update.apk");
+            FileOutputStream fo = new FileOutputStream(f); fo.write(apk); fo.close();
+            install(ctx, f);
+        } catch (Exception e) { busy = false; bg = false; }
     }
 }
