@@ -77,6 +77,12 @@ public class MainActivity extends Activity implements RadioService.Listener {
         Button updBtn = bigButton("Buscar actualización", "#FFFFFF", "#0F1E3D");
         updBtn.setOnClickListener(v -> Updater.check(this, false));
         root.addView(updBtn);
+        Button termBtn = bigButton("Términos y privacidad", "#FFFFFF", "#0F1E3D");
+        termBtn.setOnClickListener(v -> showTerms(false));
+        root.addView(termBtn);
+        Button licBtn = bigButton("Licencia", "#FFFFFF", "#0F1E3D");
+        licBtn.setOnClickListener(v -> showAsset("licencia.txt", "Licencia de Ol Producciones"));
+        root.addView(licBtn);
         Switch sw = new Switch(this);
         sw.setText("Leer una reflexión al abrir la app");
         sw.setTextSize(20); sw.setTextColor(Color.WHITE);
@@ -90,6 +96,7 @@ public class MainActivity extends Activity implements RadioService.Listener {
         });
         root.addView(sw);
         setContentView(sv);
+        UpdateJob.schedule(this);
         loadStations();
         loadReflections();
         render();
@@ -105,7 +112,40 @@ public class MainActivity extends Activity implements RadioService.Listener {
             }
             public void confirm(Intent c) { try { startActivity(c); } catch (Exception e) { } }
         };
-        if (b == null) Updater.check(this, true);
+        if (b == null) {
+            prefs().edit().putInt("terms_ok", 1).apply();
+            Updater.check(this, true);
+        }
+    }
+
+    private void showAsset(String f, String title) {
+        AlertDialog d = new AlertDialog.Builder(this).setTitle(title).setMessage(termsText(f)).setPositiveButton("Cerrar", null).show();
+        d.getWindow().getDecorView().announceForAccessibility(title);
+    }
+
+    private String termsText() { return termsText("terminos.txt") + "\n\n----------\n\n" + termsText("licencia.txt"); }
+
+    private String termsText(String f) {
+        try {
+            InputStream in = getAssets().open(f);
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[4096]; int n;
+            while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
+            in.close();
+            return o.toString("UTF-8");
+        } catch (Exception e) { return "No se pudo leer el texto de los términos."; }
+    }
+
+    private void showTerms(final boolean first) {
+        String t = termsText();
+        AlertDialog.Builder bd = new AlertDialog.Builder(this).setTitle("Términos de uso y privacidad").setMessage(t);
+        if (first) {
+            bd.setCancelable(false);
+            bd.setPositiveButton("Acepto", (d, w) -> { prefs().edit().putInt("terms_ok", 1).apply(); Updater.check(this, true); });
+            bd.setNegativeButton("No acepto", (d, w) -> finish());
+        } else bd.setPositiveButton("Cerrar", null);
+        AlertDialog d = bd.show();
+        d.getWindow().getDecorView().announceForAccessibility("Términos de uso y privacidad");
     }
 
     private void loadReflections() {
