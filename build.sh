@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila el APK de OL Producciones desde esta carpeta plana (sin subcarpetas).
+# Compila el APK de Ol Producciones desde esta carpeta plana (sin subcarpetas).
 # Necesita: JDK 17, Android SDK (platform android-34 y build-tools 34.0.0), zip. ImageMagick es opcional (iconos).
 # Variables: SDK_ROOT (por defecto $HOME/sdk), OL_KEYSTORE (por defecto $HOME/.ol-producciones/clave.jks).
 # La clave de firma NO va en este repositorio. Si no existe, se crea una nueva en tu carpeta personal.
@@ -13,14 +13,15 @@ mkdir -p "$(dirname "$KS")"
 if [ ! -f "$KS" ]; then
   head -c 18 /dev/urandom | base64 | tr -d '/+=' > "$PASSFILE"; chmod 600 "$PASSFILE"
   keytool -genkeypair -keystore "$KS" -alias olp -keyalg RSA -keysize 2048 -validity 10000 \
-    -storepass "$(cat "$PASSFILE")" -keypass "$(cat "$PASSFILE")" -dname "CN=OL Producciones"
+    -storepass "$(cat "$PASSFILE")" -keypass "$(cat "$PASSFILE")" -dname "CN=Ol Producciones"
 fi
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 mkdir -p "$W/src/com/olproducciones/radio" "$W/assets" "$W/res/values" "$W/obj"
 cp "$SRC"/*.java "$W/src/com/olproducciones/radio/"
 cp "$SRC/AndroidManifest.xml" "$W/"
 cp "$SRC/stations.json" "$SRC/reflexiones.txt" "$W/assets/"
-echo '<resources><string name="app_name">O L Producciones</string></resources>' > "$W/res/values/strings.xml"
+cp "$SRC/terminos.txt" "$SRC/licencia.txt" "$W/assets/"
+echo '<resources><string name="app_name">Ol Producciones</string></resources>' > "$W/res/values/strings.xml"
 for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
   n=${d%%:*}; s=${d##*:}; mkdir -p "$W/res/mipmap-$n"
   if command -v magick >/dev/null; then magick "$SRC/logo.png" -resize ${s}x${s} "$W/res/mipmap-$n/ic_launcher.png"
