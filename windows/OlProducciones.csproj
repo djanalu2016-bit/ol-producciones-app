@@ -6,7 +6,7 @@
     <AssemblyName>OlProducciones</AssemblyName>
     <RootNamespace>OLProducciones</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.6.0</Version>
+    <Version>1.10.0</Version>
     <Nullable>disable</Nullable>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Product>Ol Producciones</Product>
@@ -31,6 +31,7 @@
   <ItemGroup>
     <EmbeddedResource Include="estaciones.txt" LogicalName="estaciones.txt" />
     <EmbeddedResource Include="reflexiones.txt" LogicalName="reflexiones.txt" />
+    <EmbeddedResource Include="acerca.txt" LogicalName="acerca.txt" />
     <Content Include="estaciones.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="reflexiones.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
