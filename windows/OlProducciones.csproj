@@ -6,7 +6,7 @@
     <AssemblyName>OlProducciones</AssemblyName>
     <RootNamespace>OLProducciones</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.11.1</Version>
+    <Version>1.12.0</Version>
     <Nullable>disable</Nullable>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Product>Ol Producciones</Product>
