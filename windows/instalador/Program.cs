@@ -9,7 +9,7 @@ using Microsoft.Win32;
 static class Instalador
 {
     const string Nombre = "Ol Producciones";
-    const string Version = "1.11.0";
+    const string Version = "1.11.1";
     const string Clave = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\OLProducciones";
     static bool silencio, actualizar;
 
@@ -73,21 +73,17 @@ static class Instalador
         CerrarApp();
         try { if (Directory.Exists(dest)) Directory.Delete(dest, true); } catch { }
         Directory.CreateDirectory(dest);
-        string tmp = Path.Combine(Path.GetTempPath(), "olp-payload-" + Guid.NewGuid().ToString("N") + ".zip");
-        using (Stream r = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.zip"))
-        using (FileStream f = File.Create(tmp)) r.CopyTo(f);
-        using (ZipArchive z = ZipFile.OpenRead(tmp))
+        // Los archivos van incrustados uno por uno, sin zip ni otro archivo comprimido dentro del instalador.
+        Assembly asm = Assembly.GetExecutingAssembly();
+        foreach (string nombre in asm.GetManifestResourceNames())
         {
-            foreach (ZipArchiveEntry e in z.Entries)
-            {
-                if (string.IsNullOrEmpty(e.Name)) continue;
-                string salida = Path.Combine(dest, e.Name);
-                // estaciones.txt trae las emisoras de la app y se actualiza; las que agrega el usuario van en mis-emisoras.txt (AppData).
-                if (e.Name.Equals("estaciones.txt", StringComparison.OrdinalIgnoreCase) && File.Exists(salida)) { try { File.Copy(salida, salida + ".anterior", true); } catch { } }
-                e.ExtractToFile(salida, true);
-            }
+            if (!nombre.StartsWith("p/", StringComparison.Ordinal)) continue;
+            string archivo = nombre.Substring(2);
+            string salida = Path.Combine(dest, archivo);
+            if (archivo.Equals("estaciones.txt", StringComparison.OrdinalIgnoreCase) && File.Exists(salida)) { try { File.Copy(salida, salida + ".anterior", true); } catch { } }
+            using (Stream r = asm.GetManifestResourceStream(nombre))
+            using (FileStream f = File.Create(salida)) r.CopyTo(f);
         }
-        try { File.Delete(tmp); } catch { }
         string des = Path.Combine(dest, "Desinstalar.exe");
         File.Copy(Application.ExecutablePath, des, true);
         string exe = Path.Combine(dest, "OlProducciones.exe");
