@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "1.16",
+  "versionCode": 18,
+  "versionName": "1.17",
   "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
   "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "be8a55a1cdd831c36484ba82b22f2d302c858c76dbe70322c5b832cc1b5b6f87",
-  "notas": "Licencia Todos los derechos reservados. Sin pantalla de aceptación de términos. Actualización automática."
+  "sha256": "972936d1fb89abf84b99da3a007e96ade27dbb6cc93f0cf4fee138f7eb3d237e",
+  "notas": "Licencia Todos los derechos reservados, titulares Osvaldo y Ana. Sin pantalla de aceptación de términos."
 }
