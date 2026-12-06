@@ -9,9 +9,9 @@ using Microsoft.Win32;
 static class Instalador
 {
     const string Nombre = "Ol Producciones";
-    const string Version = "1.7.0";
+    const string Version = "1.10.0";
     const string Clave = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\OLProducciones";
-    static bool silencio;
+    static bool silencio, actualizar;
 
     static string Destino
     {
@@ -42,6 +42,7 @@ static class Instalador
     {
         foreach (string a in args)
             if (a.Equals("/S", StringComparison.OrdinalIgnoreCase) || a.Equals("/silent", StringComparison.OrdinalIgnoreCase)) silencio = true;
+        foreach (string a in args) if (a.Equals("/actualizar", StringComparison.OrdinalIgnoreCase)) { actualizar = true; silencio = true; }
         bool desinstalar = false;
         foreach (string a in args) if (a.Equals("/uninstall", StringComparison.OrdinalIgnoreCase)) desinstalar = true;
         if (Path.GetFileName(Application.ExecutablePath).StartsWith("Desinstalar", StringComparison.OrdinalIgnoreCase)) desinstalar = true;
@@ -64,8 +65,9 @@ static class Instalador
 
     static int Poner()
     {
-        if (!Pregunta("Se va a instalar Ol Producciones, la radio con 15 emisoras. Se instala solo para tu usuario, no pide permisos de administrador. ¿Quieres continuar?", true)) return 2;
-        bool escritorio = Pregunta("¿Quieres un acceso directo en el escritorio?", true);
+        // Instalacion automatica: sin preguntas ni terminos (ya aceptados). Solo se muestra un aviso si algo falla.
+        bool acepto = true;
+        bool escritorio = !actualizar || File.Exists(Escritorio);
         CerrarApp();
         string dest = Destino;
         CerrarApp();
@@ -105,11 +107,12 @@ static class Instalador
             k.SetValue("DisplayIcon", exe);
             k.SetValue("UninstallString", "\"" + des + "\"");
             k.SetValue("QuietUninstallString", "\"" + des + "\" /S");
+            if (acepto) k.SetValue("TerminosAceptados", 1, RegistryValueKind.DWord);
             k.SetValue("NoModify", 1, RegistryValueKind.DWord);
             k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
         }
-        if (Pregunta("Listo. Ol Producciones quedó instalada. Está en el menú Inicio y " + (escritorio ? "en el escritorio. " : "(sin acceso directo en el escritorio). ") + "¿Quieres abrirla ahora?", false))
-            Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = dest, UseShellExecute = true });
+        if (actualizar) Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = dest, UseShellExecute = true });
+        else Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = dest, UseShellExecute = true });
         return 0;
     }
 
