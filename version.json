@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "1.17",
+  "versionCode": 19,
+  "versionName": "1.18",
   "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
   "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "972936d1fb89abf84b99da3a007e96ade27dbb6cc93f0cf4fee138f7eb3d237e",
-  "notas": "Licencia Todos los derechos reservados, titulares Osvaldo y Ana. Sin pantalla de aceptación de términos."
+  "sha256": "07866f85a753b527ca3444e03e9e390dd3088da13a757fc3c0eb806ee69fbe93",
+  "notas": "Nueva emisora: Radio Sarape."
 }
