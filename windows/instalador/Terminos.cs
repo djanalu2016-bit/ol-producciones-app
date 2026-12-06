@@ -8,7 +8,7 @@ Este es un texto general de uso. No fue revisado por un abogado.
 
 1. Qué es Ol Producciones y de quién es
 Ol Producciones es una aplicación gratuita para escuchar emisoras de radio por internet. Fue hecha para usarse con lectores de pantalla.
-La aplicación, su nombre y su logo son de Ol Producciones, cuyo titular es Osvaldo Luis Ortiz Martínez, de Ecuador.
+La aplicación, su nombre y su logo son de Ol Producciones, y sus titulares son Osvaldo Luis Ortiz Martínez y Ana Lucía Núñez Iza, de Ecuador.
 
 2. Las emisoras
 Las transmisiones pertenecen a sus emisoras y a sus dueños. Ol Producciones solo reproduce los enlaces públicos de audio que ellas ofrecen o que tú agregas. No guarda, copia ni redistribuye ese audio. Si una emisora cambia o quita su enlace, deja de sonar en la aplicación, y eso no depende de Ol Producciones.
@@ -32,13 +32,13 @@ La aplicación se ofrece tal como está, sin garantías de que funcione sin inte
 Estos términos pueden cambiar en versiones nuevas. Si cambian, se mostrarán de nuevo.
 
 7. Contacto
-Titular: Osvaldo Luis Ortiz Martínez. Para preguntas, entra a la página del proyecto: https://github.com/djanalu2016-bit/ol-producciones-app
+Titulares: Osvaldo Luis Ortiz Martínez y Ana Lucía Núñez Iza. Para preguntas, entra a la página del proyecto: https://github.com/djanalu2016-bit/ol-producciones-app
 
 Al elegir ""Acepto"" confirmas que leíste estos términos y que estás de acuerdo.
 ";
     public const string Licencia = @"Licencia y condiciones de uso de Ol Producciones
 
-1. Titularidad. Esta aplicación, incluidos su código, su diseño, su nombre y su logotipo, es propiedad de Ol Producciones, cuyo titular es Osvaldo Luis Ortiz Martínez, de Ecuador, y está protegida por las leyes de derechos de autor. Todos los derechos reservados.
+1. Titularidad. Esta aplicación, incluidos su código, su diseño, su nombre y su logotipo, es propiedad de Ol Producciones, cuyos titulares son Osvaldo Luis Ortiz Martínez y Ana Lucía Núñez Iza, de Ecuador, y está protegida por las leyes de derechos de autor. Todos los derechos reservados.
 
 2. Licencia de uso. Ol Producciones te concede una licencia gratuita, personal, no exclusiva e intransferible para instalar y usar esta aplicación en tus propios dispositivos, solo con fines personales y no comerciales.
 
