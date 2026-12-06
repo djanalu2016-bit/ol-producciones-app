@@ -9,7 +9,7 @@ using Microsoft.Win32;
 static class Instalador
 {
     const string Nombre = "Ol Producciones";
-    const string Version = "1.10.0";
+    const string Version = "1.11.0";
     const string Clave = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\OLProducciones";
     static bool silencio, actualizar;
 
