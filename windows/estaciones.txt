@@ -18,3 +18,4 @@ Radio Centro Stereo Digital|https://stream.zeno.fm/z3h4kaa6n98uv
 Radio Paz y Bien|https://s7.myradiostream.com/59906/listen.mp3
 Radio Centro Ambato 91.7 FM|https://dattavolt.com/8080/stream
 Radio Caracol Ambato 91.3 FM|https://rr5100.globalhost1.com:8122/stream
+Radio Sarape|https://radio1.serviciosderadio.com/listen/radiosarape/radio.mp3
