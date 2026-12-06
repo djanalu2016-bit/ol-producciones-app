@@ -32,6 +32,21 @@ namespace OLProducciones
         }
     }
 
+    class AcercaForm : Form
+    {
+        public AcercaForm()
+        {
+            Text = "Acerca de Ol Producciones"; AccessibleName = "Acerca de Ol Producciones";
+            StartPosition = FormStartPosition.CenterParent; Size = new Size(720, 600);
+            string t = "No se pudo leer el texto.";
+            try { using (var r = new System.IO.StreamReader(System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("acerca.txt"), System.Text.Encoding.UTF8)) t = r.ReadToEnd(); } catch { }
+            var tb = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, Font = new Font("Segoe UI", 12), AccessibleName = "Términos de uso, privacidad y licencia", Text = t.Replace("\r\n", "\n").Replace("\n", "\r\n") };
+            var cl = new Button { Text = "Cerrar", AutoSize = true, MinimumSize = new Size(0, 48), Dock = DockStyle.Bottom, DialogResult = DialogResult.Cancel, AccessibleName = "Cerrar" };
+            Controls.Add(tb); Controls.Add(cl); CancelButton = cl;
+            Shown += (o, e) => { tb.Select(0, 0); tb.Focus(); };
+        }
+    }
+
     class MainForm : Form
     {
         readonly RadioPlayer player = new RadioPlayer();
@@ -41,7 +56,45 @@ namespace OLProducciones
         readonly string settingsPath;
         SpeechSynthesizer synth;
         ListBox lb; Button btnPlay, btnStop; TextBox status, reflectionBox; CheckBox cbRef, cbVoice;
-        System.Windows.Forms.Timer reflTimer;
+        System.Windows.Forms.Timer reflTimer, updTimer, updEspera;
+        Actualizador.Datos updPend; bool updBusy;
+
+        void ComprobarActualizacion()
+        {
+            if (updBusy) return;
+            updBusy = true;
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                try
+                {
+                    var d = Actualizador.Buscar();
+                    if (d == null) { updBusy = false; return; }
+                    string ruta = Actualizador.Descargar(d);
+                    if (ruta == null) { updBusy = false; return; }
+                    BeginInvoke((Action)(() => InstalarCuandoSePueda(d, ruta)));
+                }
+                catch { updBusy = false; }
+            });
+        }
+
+        void InstalarCuandoSePueda(Actualizador.Datos d, string ruta)
+        {
+            if (player.State == "playing" || player.State == "loading")
+            {
+                // esperar a que la radio se detenga; revisar cada 2 minutos
+                if (updEspera == null)
+                {
+                    updEspera = new System.Windows.Forms.Timer { Interval = 120000 };
+                    updEspera.Tick += (o, e) => { if (player.State != "playing" && player.State != "loading") { updEspera.Stop(); InstalarCuandoSePueda(d, ruta); } };
+                    ShowStatus("Hay una versión nueva, la " + d.Nombre + ". Se instalará sola cuando detengas la radio.");
+                }
+                updEspera.Start();
+                return;
+            }
+            ShowStatus("Instalando la versión " + d.Nombre + ". La app se cerrará y se abrirá sola.");
+            try { Actualizador.Lanzar(ruta); } catch { updBusy = false; ShowStatus("No se pudo iniciar la actualización."); return; }
+            Application.Exit();
+        }
         Button btnAdd, btnDel, btnSearch, btnFav;
         readonly HashSet<string> mine = new HashSet<string>();
         string MinePath { get { return Path.Combine(Path.GetDirectoryName(settingsPath), "mis-emisoras.txt"); } }
@@ -108,6 +161,11 @@ namespace OLProducciones
             btnDel = new Button { Text = "Quitar la emisora seleccionada si la agregué yo", AutoSize = true, MinimumSize = new Size(0, 56), Dock = DockStyle.Top, AccessibleName = "Quitar la emisora seleccionada, solo si la agregaste tú" };
             btnDel.Click += (o, e) => RemoveStation();
             panel.Controls.Add(btnDel);
+
+            var btnAcerca = new Button { Text = "Acerca de, términos y licencia", AutoSize = true, MinimumSize = new Size(0, 56), Dock = DockStyle.Top, AccessibleName = "Acerca de Ol Producciones. Términos de uso, privacidad y licencia." };
+            btnAcerca.Click += (o, e) => { using (var f = new AcercaForm()) f.ShowDialog(this); };
+            panel.Controls.Add(btnAcerca);
+            btnAcerca.TabIndex = 10;
 
             cbRef = new CheckBox { Text = "Leer una reflexión al abrir la app", AutoSize = true, Checked = Get("reflexion", "1") == "1", Margin = new Padding(0, 12, 0, 0) };
             cbRef.CheckedChanged += (o, e) => { Set("reflexion", cbRef.Checked ? "1" : "0"); ShowStatus(cbRef.Checked ? "Reflexiones activadas. Se leerá una al abrir la app." : "Reflexiones desactivadas."); if (!cbRef.Checked) { reflectionBox.Visible = false; try { synth?.SpeakAsyncCancelAll(); } catch { } } };
@@ -272,6 +330,10 @@ namespace OLProducciones
                 if (cbVoice.Checked && cbRef.Checked && player.State != "playing" && player.State != "loading") Speak(text);
             };
             reflTimer.Start();
+            // Actualizacion automatica: al abrir (a los 20 s) y luego cada 90 minutos. No corta la radio mientras suena.
+            updTimer = new System.Windows.Forms.Timer { Interval = 20000 };
+            updTimer.Tick += (o, e) => { updTimer.Interval = 90 * 60 * 1000; ComprobarActualizacion(); };
+            updTimer.Start();
         }
 
         // ---- radio ----
