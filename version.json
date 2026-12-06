@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "1.13",
+  "versionCode": 17,
+  "versionName": "1.16",
   "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
   "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "7e7ef97af9df9c395410336f8afa369193efde04feea44491b0068dadbb3afa1",
-  "notas": "Tres emisoras nuevas, Buscar emisoras y Favoritos."
+  "sha256": "be8a55a1cdd831c36484ba82b22f2d302c858c76dbe70322c5b832cc1b5b6f87",
+  "notas": "Licencia Todos los derechos reservados. Sin pantalla de aceptación de términos. Actualización automática."
 }
