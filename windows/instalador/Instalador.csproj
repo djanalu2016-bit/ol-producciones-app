@@ -5,7 +5,7 @@
     <LangVersion>10.0</LangVersion>
     <AssemblyName>Instalar-Ol-Producciones</AssemblyName>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.12.0</Version>
+    <Version>1.13.0</Version>
     <Product>Ol Producciones</Product>
     <Company>Ol Producciones</Company>
     <ApplicationManifest>app.manifest</ApplicationManifest>
