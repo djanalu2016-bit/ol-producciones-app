@@ -1,7 +1,7 @@
 {
-  "versionName": "1.12.0",
-  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Instalar-Ol-Producciones.exe",
+  "versionName": "1.13.0",
+  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.19-1.13.0/Instalar-Ol-Producciones.exe",
   "installer_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Instalar-Ol-Producciones.exe.b64",
-  "sha256": "571004d22abb922133ade420460e520bc3a93faf18f92fa59888bb31c47ac8d8",
-  "notas": "Nueva emisora: Radio Sarape."
+  "sha256": "87d2870d92d40a8bcf69daba5e1d442f0316e7485fdac0fae33d0a5e107c000e",
+  "notas": "Nueva emisora: Radio Tuya."
 }
