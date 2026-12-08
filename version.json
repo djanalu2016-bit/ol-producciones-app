@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "1.18",
-  "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
+  "versionCode": 20,
+  "versionName": "1.19",
+  "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.19-1.13.0/Ol-Producciones.apk",
   "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "07866f85a753b527ca3444e03e9e390dd3088da13a757fc3c0eb806ee69fbe93",
-  "notas": "Nueva emisora: Radio Sarape."
+  "sha256": "cede85bf14ce76ded9e33afc76e51839caf0155681befd0d175b93d7dc21012b",
+  "notas": "Nueva emisora: Radio Tuya."
 }
