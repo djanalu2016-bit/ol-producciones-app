@@ -1,6 +1,6 @@
 {
-  "versionName": "1.14.0",
-  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.19-1.14.0/Instalar-Ol-Producciones.exe",
-  "sha256": "7fc2c3676b3d1f38053140e604f31cb6ae5e3cea1198973c9e4a18a833cf972e",
-  "notas": "La aplicación de Windows ahora es la versión C++ oficial: más rápida y ligera. Se instala encima conservando tus ajustes."
+  "versionName": "1.14.1",
+  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.20-1.14.1/Instalar-Ol-Producciones.exe",
+  "sha256": "fa7efb7bd5ba8a2156549bda332c021bd4f11d5bea22fcbdae17db95368fdf48",
+  "notas": "Los avisos ya no hablan por el Narrador de Windows: solo por NVDA si está abierto. Si no usas NVDA, la app no habla."
 }
