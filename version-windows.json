@@ -1,7 +1,6 @@
 {
-  "versionName": "1.13.0",
-  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.19-1.13.0/Instalar-Ol-Producciones.exe",
-  "installer_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Instalar-Ol-Producciones.exe.b64",
-  "sha256": "87d2870d92d40a8bcf69daba5e1d442f0316e7485fdac0fae33d0a5e107c000e",
-  "notas": "Nueva emisora: Radio Tuya."
+  "versionName": "1.14.0",
+  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.19-1.14.0/Instalar-Ol-Producciones.exe",
+  "sha256": "7fc2c3676b3d1f38053140e604f31cb6ae5e3cea1198973c9e4a18a833cf972e",
+  "notas": "La aplicación de Windows ahora es la versión C++ oficial: más rápida y ligera. Se instala encima conservando tus ajustes."
 }
