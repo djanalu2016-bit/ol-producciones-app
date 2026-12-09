@@ -1,22 +1,82 @@
 [
- {"name":"ASHX","url":"https://s1.jcbroadcast.org/listen/ashx/radio.mp3"},
- {"name":"Región Latina","url":"https://jcbroadcast.org:8000/regionlatina"},
- {"name":"Radio Atómica","url":"https://radioatomica.net/live/"},
- {"name":"Límite FM Nacional","url":"https://radio.serviciosderadio.com/listen/limite_fm/radio.mp3"},
- {"name":"Límite FM Guadalajara","url":"https://radio.serviciosderadio.com/listen/limite_fm_guadalajara/radio.mp3"},
- {"name":"Onda Digital FM Costa Rica","url":"https://radio.serviciosderadio.com/listen/onda_digital_fm_costa_rica/radio.aac"},
- {"name":"Onda Digital FM Guadalajara","url":"https://radio.serviciosderadio.com/listen/onda_digital_fm_guadalajara/radio.mp3"},
- {"name":"Onda Digital FM Nacional","url":"https://radio.serviciosderadio.com/listen/onda_digital_fm/radio.mp3"},
- {"name":"La Más Querida","url":"https://streamtotal.net/proxy/querida/stream"},
- {"name":"Quiteña Stereo","url":"https://streamtotal.net/proxy/wilson/stream"},
- {"name":"Vanidad Plus","url":"https://one.cloudstreaming.eu/proxy/vanidadfm/stream"},
- {"name":"Radio Toquilla Plus","url":"https://one.cloudstreaming.eu/proxy/radiomalchingui/stream"},
- {"name":"Radio Cristo del Consuelo","url":"https://stream.zeno.fm/qxhr822pq7zuv"},
- {"name":"La Voz de Crucita","url":"https://stream2.mcvhost.com/lavozdecrucita/"},
- {"name":"Radio Centro Stereo Digital","url":"https://stream.zeno.fm/z3h4kaa6n98uv"},
- {"name":"Radio Paz y Bien","url":"https://s7.myradiostream.com/59906/listen.mp3"},
- {"name":"Radio Centro Ambato 91.7 FM","url":"https://dattavolt.com/8080/stream"},
- {"name":"Radio Caracol Ambato 91.3 FM","url":"https://rr5100.globalhost1.com:8122/stream"},
- {"name":"Radio Sarape","url":"https://radio1.serviciosderadio.com/listen/radiosarape/radio.mp3"},
- {"name":"Radio Tuya","url":"https://radiotuya.net/envivo/"}
+  {
+    "name": "ASHX",
+    "url": "https://s1.jcbroadcast.org/listen/ashx/radio.mp3"
+  },
+  {
+    "name": "La Más Querida",
+    "url": "https://streamtotal.net/proxy/querida/stream"
+  },
+  {
+    "name": "La Voz de Crucita",
+    "url": "https://stream2.mcvhost.com/lavozdecrucita/"
+  },
+  {
+    "name": "Límite FM Guadalajara",
+    "url": "https://radio.serviciosderadio.com/listen/limite_fm_guadalajara/radio.mp3"
+  },
+  {
+    "name": "Límite FM Nacional",
+    "url": "https://radio.serviciosderadio.com/listen/limite_fm/radio.mp3"
+  },
+  {
+    "name": "Onda Digital FM Costa Rica",
+    "url": "https://radio.serviciosderadio.com/listen/onda_digital_fm_costa_rica/radio.aac"
+  },
+  {
+    "name": "Onda Digital FM Guadalajara",
+    "url": "https://radio.serviciosderadio.com/listen/onda_digital_fm_guadalajara/radio.mp3"
+  },
+  {
+    "name": "Onda Digital FM Nacional",
+    "url": "https://radio.serviciosderadio.com/listen/onda_digital_fm/radio.mp3"
+  },
+  {
+    "name": "Quiteña Stereo",
+    "url": "https://streamtotal.net/proxy/wilson/stream"
+  },
+  {
+    "name": "Radio Atómica",
+    "url": "https://radioatomica.net/live/"
+  },
+  {
+    "name": "Radio Caracol Ambato 91.3 FM",
+    "url": "https://rr5100.globalhost1.com:8122/stream"
+  },
+  {
+    "name": "Radio Centro Ambato 91.7 FM",
+    "url": "https://dattavolt.com/8080/stream"
+  },
+  {
+    "name": "Radio Centro Stereo Digital",
+    "url": "https://stream.zeno.fm/z3h4kaa6n98uv"
+  },
+  {
+    "name": "Radio Cristo del Consuelo",
+    "url": "https://stream.zeno.fm/qxhr822pq7zuv"
+  },
+  {
+    "name": "Radio Paz y Bien",
+    "url": "https://s7.myradiostream.com/59906/listen.mp3"
+  },
+  {
+    "name": "Radio Sarape",
+    "url": "https://radio1.serviciosderadio.com/listen/radiosarape/radio.mp3"
+  },
+  {
+    "name": "Radio Toquilla Plus",
+    "url": "https://one.cloudstreaming.eu/proxy/radiomalchingui/stream"
+  },
+  {
+    "name": "Radio Tuya",
+    "url": "https://radiotuya.net/envivo/"
+  },
+  {
+    "name": "Región Latina",
+    "url": "https://jcbroadcast.org:8000/regionlatina"
+  },
+  {
+    "name": "Vanidad Plus",
+    "url": "https://one.cloudstreaming.eu/proxy/vanidadfm/stream"
+  }
 ]
