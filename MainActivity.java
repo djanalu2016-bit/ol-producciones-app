@@ -19,7 +19,6 @@ public class MainActivity extends Activity implements RadioService.Listener {
     private final Map<String, Button> buttons = new HashMap<>();
     private Button stopBtn;
     private TextView reflection;
-    private android.speech.tts.TextToSpeech tts;
     private boolean wasStopped = true;
     private final android.os.Handler uiHandler = new android.os.Handler();
     private List<String> reflections = new ArrayList<>();
@@ -80,9 +79,6 @@ public class MainActivity extends Activity implements RadioService.Listener {
         Button termBtn = bigButton("Términos y privacidad", "#FFFFFF", "#0F1E3D");
         termBtn.setOnClickListener(v -> showTerms(false));
         root.addView(termBtn);
-        Button licBtn = bigButton("Licencia", "#FFFFFF", "#0F1E3D");
-        licBtn.setOnClickListener(v -> showAsset("licencia.txt", "Licencia de Ol Producciones"));
-        root.addView(licBtn);
         Switch sw = new Switch(this);
         sw.setText("Leer una reflexión al abrir la app");
         sw.setTextSize(20); sw.setTextColor(Color.WHITE);
@@ -91,7 +87,7 @@ public class MainActivity extends Activity implements RadioService.Listener {
         sw.setChecked(prefs().getBoolean("reflect", true));
         sw.setOnCheckedChangeListener((v, on) -> {
             prefs().edit().putBoolean("reflect", on).apply();
-            if (!on) { if (tts != null) tts.stop(); reflection.setVisibility(View.GONE); status.setText("Reflexiones desactivadas."); }
+            if (!on) { reflection.setVisibility(View.GONE); status.setText("Reflexiones desactivadas."); }
             else status.setText("Reflexiones activadas. Se leerá una al abrir la app.");
         });
         root.addView(sw);
@@ -123,7 +119,7 @@ public class MainActivity extends Activity implements RadioService.Listener {
         d.getWindow().getDecorView().announceForAccessibility(title);
     }
 
-    private String termsText() { return termsText("terminos.txt") + "\n\n----------\n\n" + termsText("licencia.txt"); }
+    private String termsText() { return termsText("terminos.txt"); }
 
     private String termsText(String f) {
         try {
@@ -177,27 +173,17 @@ public class MainActivity extends Activity implements RadioService.Listener {
         if (text == null) return;
         reflection.setText(text); reflection.setVisibility(View.VISIBLE);
         if (radioBusy()) return; // no hablar encima de la radio
+        // La app nunca usa una voz propia: la reflexion la lee TalkBack si esta activo.
+        // Sin lector de pantalla, solo queda el texto en pantalla y silencio.
         android.view.accessibility.AccessibilityManager am = (android.view.accessibility.AccessibilityManager) getSystemService(ACCESSIBILITY_SERVICE);
         if (am != null && am.isEnabled() && am.isTouchExplorationEnabled()) {
-            // TalkBack activo: que lo diga TalkBack (evita doble voz)
             uiHandler.postDelayed(() -> { if (!radioBusy()) reflection.announceForAccessibility(text); }, 1500);
-        } else {
-            if (tts != null) { try { tts.stop(); tts.shutdown(); } catch (Exception e) { } }
-            tts = new android.speech.tts.TextToSpeech(this, st -> {
-                if (st != android.speech.tts.TextToSpeech.SUCCESS || tts == null) return;
-                int r = tts.setLanguage(new Locale("es"));
-                if (r < android.speech.tts.TextToSpeech.LANG_AVAILABLE) return;
-                tts.setAudioAttributes(new android.media.AudioAttributes.Builder()
-                    .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build());
-                if (!radioBusy()) tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "refl");
-            });
         }
     }
 
     @Override protected void onStart() { super.onStart(); if (wasStopped) { wasStopped = false; showReflection(); } }
-    @Override protected void onStop() { super.onStop(); wasStopped = true; if (tts != null) tts.stop(); }
-    @Override protected void onDestroy() { super.onDestroy(); if (tts != null) { tts.shutdown(); tts = null; } }
+    @Override protected void onStop() { super.onStop(); wasStopped = true; }
+    @Override protected void onDestroy() { super.onDestroy(); }
 
     private Button bigButton(String text, String bg, String fg) {
         Button bt = new Button(this);
