@@ -1,7 +1,7 @@
 {
- "versionName": "1.15.1",
- "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21-1.15.1/Instalar-Ol-Producciones-1.15.1.exe",
+ "versionName": "1.15.2",
+ "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.1-1.15.2/Instalar-Ol-Producciones-1.15.2.exe",
  "installer_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Instalar-Ol-Producciones.exe.b64",
- "sha256": "dfa141e83ae67dba97d14d8a7c20637dbac2f7242d8712ef326774066f68b9e4",
- "notas": "Corrige que una emisora guardada apareciera dos veces en la lista."
+ "sha256": "abb25e59e3f9dba4624018a3cbeec55d0b8f6d424ced7d50c2afaae045020357",
+ "notas": "Se quito la casilla de avisos hablados y toda la voz propia del programa. Las reflexiones se ven en pantalla y las lee el lector de pantalla; sin lector, silencio."
 }
