@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
-using System.Speech.Synthesis;
 using System.Text;
 using System.Web.Script.Serialization;
 using System.Threading;
@@ -40,7 +39,7 @@ namespace OLProducciones
             StartPosition = FormStartPosition.CenterParent; Size = new Size(720, 600);
             string t = "No se pudo leer el texto.";
             try { using (var r = new System.IO.StreamReader(System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("acerca.txt"), System.Text.Encoding.UTF8)) t = r.ReadToEnd(); } catch { }
-            var tb = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, Font = new Font("Segoe UI", 12), AccessibleName = "Términos de uso, privacidad y licencia", Text = t.Replace("\r\n", "\n").Replace("\n", "\r\n") };
+            var tb = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, Font = new Font("Segoe UI", 12), AccessibleName = "Términos de uso y privacidad", Text = t.Replace("\r\n", "\n").Replace("\n", "\r\n") };
             var cl = new Button { Text = "Cerrar", AutoSize = true, MinimumSize = new Size(0, 48), Dock = DockStyle.Bottom, DialogResult = DialogResult.Cancel, AccessibleName = "Cerrar" };
             Controls.Add(tb); Controls.Add(cl); CancelButton = cl;
             Shown += (o, e) => { tb.Select(0, 0); tb.Focus(); };
@@ -54,8 +53,7 @@ namespace OLProducciones
         readonly List<string> reflections = new List<string>();
         readonly Dictionary<string, string> settings = new Dictionary<string, string>();
         readonly string settingsPath;
-        SpeechSynthesizer synth;
-        ListBox lb; Button btnPlay, btnStop; TextBox status, reflectionBox; CheckBox cbRef, cbVoice;
+        ListBox lb; Button btnPlay, btnStop; TextBox status, reflectionBox; CheckBox cbRef;
         System.Windows.Forms.Timer reflTimer, updTimer, updEspera;
         Actualizador.Datos updPend; bool updBusy;
 
@@ -162,26 +160,21 @@ namespace OLProducciones
             btnDel.Click += (o, e) => RemoveStation();
             panel.Controls.Add(btnDel);
 
-            var btnAcerca = new Button { Text = "Acerca de, términos y licencia", AutoSize = true, MinimumSize = new Size(0, 56), Dock = DockStyle.Top, AccessibleName = "Acerca de Ol Producciones. Términos de uso, privacidad y licencia." };
+            var btnAcerca = new Button { Text = "Acerca de, términos y privacidad", AutoSize = true, MinimumSize = new Size(0, 56), Dock = DockStyle.Top, AccessibleName = "Acerca de Ol Producciones. Términos de uso y privacidad." };
             btnAcerca.Click += (o, e) => { using (var f = new AcercaForm()) f.ShowDialog(this); };
             panel.Controls.Add(btnAcerca);
             btnAcerca.TabIndex = 10;
 
             cbRef = new CheckBox { Text = "Leer una reflexión al abrir la app", AutoSize = true, Checked = Get("reflexion", "1") == "1", Margin = new Padding(0, 12, 0, 0) };
-            cbRef.CheckedChanged += (o, e) => { Set("reflexion", cbRef.Checked ? "1" : "0"); ShowStatus(cbRef.Checked ? "Reflexiones activadas. Se leerá una al abrir la app." : "Reflexiones desactivadas."); if (!cbRef.Checked) { reflectionBox.Visible = false; try { synth?.SpeakAsyncCancelAll(); } catch { } } };
+            cbRef.CheckedChanged += (o, e) => { Set("reflexion", cbRef.Checked ? "1" : "0"); ShowStatus(cbRef.Checked ? "Reflexiones activadas. Se leerá una al abrir la app." : "Reflexiones desactivadas."); if (!cbRef.Checked) { reflectionBox.Visible = false; } };
             panel.Controls.Add(cbRef);
-            cbVoice = new CheckBox { Text = "Avisos hablados (estado de la radio)", AutoSize = true, Checked = Get("avisos", "1") == "1" };
-            cbVoice.CheckedChanged += (o, e) => { Set("avisos", cbVoice.Checked ? "1" : "0"); ShowStatus(cbVoice.Checked ? "Avisos hablados activados." : "Avisos hablados desactivados."); };
-            panel.Controls.Add(cbVoice);
 
             // orden de tabulacion: emisoras primero
-            lb.TabIndex = 0; btnPlay.TabIndex = 1; btnStop.TabIndex = 2; status.TabIndex = 3; reflectionBox.TabIndex = 11; cbRef.TabIndex = 7; cbVoice.TabIndex = 8; btnFav.TabIndex = 4; btnSearch.TabIndex = 5; btnAdd.TabIndex = 6; btnDel.TabIndex = 9;
-
-            try { synth = new SpeechSynthesizer(); synth.SetOutputToDefaultAudioDevice(); try { synth.SelectVoiceByHints(VoiceGender.NotSet, VoiceAge.NotSet, 0, new CultureInfo("es-ES")); } catch { } } catch { synth = null; }
+            lb.TabIndex = 0; btnPlay.TabIndex = 1; btnStop.TabIndex = 2; status.TabIndex = 3; reflectionBox.TabIndex = 11; cbRef.TabIndex = 7; btnFav.TabIndex = 4; btnSearch.TabIndex = 5; btnAdd.TabIndex = 6; btnDel.TabIndex = 9;
 
             player.StateChanged += (st, name) => { try { BeginInvoke((Action)(() => OnState(st, name))); } catch { } };
             KeyDown += (o, e) => { if (e.KeyCode == Keys.Escape) { player.Stop(); e.Handled = true; } else if (e.Control && e.KeyCode == Keys.D) { e.Handled = e.SuppressKeyPress = true; ToggleFav(); } };
-            FormClosing += (o, e) => { player.Stop(); try { synth?.Dispose(); } catch { } };
+            FormClosing += (o, e) => { player.Stop(); };
             Shown += (o, e) => { lb.Focus(); StartReflection(); };
         }
 
@@ -225,7 +218,13 @@ namespace OLProducciones
                 {
                     int i = raw.IndexOf('|'); if (i <= 0) continue;
                     string n = raw.Substring(0, i).Trim(), u = raw.Substring(i + 1).Trim();
-                    if (n.Length > 0 && (u.StartsWith("https://") || u.StartsWith("http://"))) { stations.Add(new Station { Name = n, Url = u }); mine.Add(n); }
+                    if (n.Length > 0 && (u.StartsWith("https://") || u.StartsWith("http://")))
+                    {
+                        // No duplicar: si la emisora ya vino en la lista de la app (mismo nombre o mismo enlace), no se agrega otra vez.
+                        bool ya = stations.Any(x => x.Name.Equals(n, StringComparison.OrdinalIgnoreCase) || string.Equals(x.Url, u, StringComparison.OrdinalIgnoreCase));
+                        if (!ya) { stations.Add(new Station { Name = n, Url = u }); }
+                        mine.Add(n);
+                    }
                 }
             }
             catch { }
@@ -323,11 +322,13 @@ namespace OLProducciones
             Set("usadas", string.Join(",", used.ToArray()));
             string text = reflections[pick];
             reflectionBox.Text = text; reflectionBox.Visible = true;
+            // La app no tiene voz propia: el texto se muestra y, si hay lector de pantalla
+            // (NVDA, JAWS, Narrador), lo lee el lector al recibir el foco. Sin lector, silencio.
             reflTimer = new System.Windows.Forms.Timer { Interval = 900 };
             reflTimer.Tick += (o, e) =>
             {
                 reflTimer.Stop();
-                if (cbVoice.Checked && cbRef.Checked && player.State != "playing" && player.State != "loading") Speak(text);
+                if (cbRef.Checked && player.State != "playing" && player.State != "loading") reflectionBox.Focus();
             };
             reflTimer.Start();
             // Actualizacion automatica: al abrir (a los 20 s) y luego cada 90 minutos. No corta la radio mientras suena.
@@ -359,13 +360,6 @@ namespace OLProducciones
         void ShowStatus(string msg)
         {
             status.Text = msg;
-            if (cbVoice != null && cbVoice.Checked) Speak(msg);
-        }
-
-        void Speak(string text)
-        {
-            if (synth == null) return;
-            try { synth.SpeakAsyncCancelAll(); synth.SpeakAsync(text); } catch { }
         }
     }
 }
