@@ -1,7 +1,9 @@
 # Una emisora por línea: Nombre|enlace directo al audio (https, MP3 o AAC)
 # Las líneas que empiezan con # se ignoran. Guarda el archivo y abre la app de nuevo.
 ASHX|https://s1.jcbroadcast.org/listen/ashx/radio.mp3
+Corazón Apasionado|https://stream4.mcvhost.com/corazon-apasionado/
 Región Latina|https://jcbroadcast.org:8000/regionlatina
+Renuévate FM|https://stream4.mcvhost.com/renuevate-fm/
 Radio Atómica|https://radioatomica.net/live/
 Límite FM Nacional|https://radio.serviciosderadio.com/listen/limite_fm/radio.mp3
 Límite FM Guadalajara|https://radio.serviciosderadio.com/listen/limite_fm_guadalajara/radio.mp3
