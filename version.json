@@ -1,8 +1,8 @@
 {
- "versionCode": 22,
- "versionName": "1.21",
+ "versionCode": 23,
+ "versionName": "1.21.1",
  "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
  "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
- "sha256": "f6f38e41ceb5fac2c0fe40667d1a6072b5b4761a60d4e941e8d912294ae6c4b6",
- "notas": "Dos emisoras nuevas: Corazón Apasionado y Renuévate FM."
+ "sha256": "3b35357c1f7e8546cc6ffa484c82cea1bf0c180b5b72b268e4c404a4db67b13b",
+ "notas": "Sin voz propia: las reflexiones se anuncian solo por TalkBack. Si no hay lector de pantalla, la app no habla."
 }
