@@ -1,8 +1,8 @@
 {
-  "versionCode": 21,
-  "versionName": "1.20",
-  "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
-  "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "a6cc6cc1fae30c629ab8f7f7d499f1a2d65303c5b70f69527350a07819923c6c",
-  "notas": "Lista de emisoras en orden alfabético, como Multiradios. En Windows, los avisos ya no hablan por el Narrador: solo por NVDA si está abierto."
+ "versionCode": 22,
+ "versionName": "1.21",
+ "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
+ "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
+ "sha256": "f6f38e41ceb5fac2c0fe40667d1a6072b5b4761a60d4e941e8d912294ae6c4b6",
+ "notas": "Dos emisoras nuevas: Corazón Apasionado y Renuévate FM."
 }
