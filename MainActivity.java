@@ -260,6 +260,9 @@ public class MainActivity extends Activity implements RadioService.Listener {
 
     private void addButtons(List<String[]> items) {
         for (final String[] s : items) {
+            LinearLayout fila = new LinearLayout(this);
+            fila.setOrientation(LinearLayout.HORIZONTAL);
+            fila.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
             final Button bt = bigButton("", "#F7C948", "#0F1E3D");
             bt.setTypeface(Typeface.DEFAULT_BOLD);
             if (s[1].isEmpty()) { bt.setEnabled(false); }
@@ -275,8 +278,32 @@ public class MainActivity extends Activity implements RadioService.Listener {
                     return super.performAccessibilityAction(host, action, args);
                 }
             });
-            list.addView(bt); buttons.put(s[0], bt);
+            LinearLayout.LayoutParams lpBt = new LinearLayout.LayoutParams(0, -2, 1f); lpBt.topMargin = dp(12);
+            bt.setLayoutParams(lpBt);
+            final Button copiar = bigButton("Copiar URL", "#FFFFFF", "#0F1E3D");
+            copiar.setTextSize(18);
+            copiar.setContentDescription("Copiar la URL de " + s[0]);
+            LinearLayout.LayoutParams lpC = new LinearLayout.LayoutParams(-2, -2); lpC.topMargin = dp(12); lpC.leftMargin = dp(8);
+            copiar.setLayoutParams(lpC);
+            copiar.setOnClickListener(v -> copiarUrl(s));
+            fila.addView(bt);
+            fila.addView(copiar);
+            list.addView(fila); buttons.put(s[0], bt);
         }
+    }
+
+    // Copia la dirección de la emisora al portapapeles y lo dice por el lector.
+    private void copiarUrl(String[] s) {
+        if (s[1] == null || s[1].isEmpty()) { anunciar("Esta emisora no tiene URL para copiar."); return; }
+        try {
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("URL de " + s[0], s[1]));
+            anunciar("Copiada la URL de " + s[0] + ".");
+        } catch (Exception e) { anunciar("No se pudo copiar la URL de " + s[0] + "."); }
+    }
+
+    private void anunciar(String m) {
+        if (status != null) { status.setText(m); status.announceForAccessibility(m); }
     }
 
     private void toggle(String[] s) {
