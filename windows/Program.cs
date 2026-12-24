@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -93,7 +93,7 @@ namespace OLProducciones
             try { Actualizador.Lanzar(ruta); } catch { updBusy = false; ShowStatus("No se pudo iniciar la actualización."); return; }
             Application.Exit();
         }
-        Button btnAdd, btnDel, btnSearch, btnFav;
+        Button btnAdd, btnDel, btnSearch, btnFav, btnCopy;
         readonly HashSet<string> mine = new HashSet<string>();
         string MinePath { get { return Path.Combine(Path.GetDirectoryName(settingsPath), "mis-emisoras.txt"); } }
 
@@ -150,6 +150,9 @@ namespace OLProducciones
             btnFav = new Button { Text = "Favorita: marcar o quitar la emisora seleccionada", AutoSize = true, MinimumSize = new Size(0, 56), Dock = DockStyle.Top, AccessibleName = "Favorita. Marcar o quitar de favoritas la emisora seleccionada. Atajo Control D." };
             btnFav.Click += (o, e) => ToggleFav();
             panel.Controls.Add(btnFav);
+            btnCopy = new Button { Text = "Copiar la URL de la emisora seleccionada", AutoSize = true, MinimumSize = new Size(0, 56), Dock = DockStyle.Top, AccessibleName = "Copiar URL. Copia la dirección de la emisora seleccionada." };
+            btnCopy.Click += (o, e) => CopyUrl();
+            panel.Controls.Add(btnCopy);
             btnSearch = new Button { Text = "Buscar emisoras", AutoSize = true, MinimumSize = new Size(0, 56), Dock = DockStyle.Top, AccessibleName = "Buscar emisoras nuevas en internet" };
             btnSearch.Click += (o, e) => SearchStations();
             panel.Controls.Add(btnSearch);
@@ -338,6 +341,19 @@ namespace OLProducciones
         }
 
         // ---- radio ----
+        // Copia la dirección de la emisora seleccionada, la misma que usa el reproductor.
+        void CopyUrl()
+        {
+            int i = lb.SelectedIndex;
+            if (i < 0 || i >= stations.Count) { ShowStatus("Elige primero una emisora en la lista."); return; }
+            var s = stations[i];
+            if (string.IsNullOrEmpty(s.Url)) { ShowStatus("Esta emisora no tiene URL para copiar."); return; }
+            // Se copia y el mensaje queda en el cuadro de estado con el foco puesto, para que el
+            // lector de pantalla lo lea, igual que se hace con la reflexión al abrir.
+            try { Clipboard.SetText(s.Url); ShowStatus("Copiada la URL de " + s.Name + "."); status.Focus(); status.Select(0, 0); }
+            catch { ShowStatus("No se pudo copiar la URL de " + s.Name + "."); status.Focus(); }
+        }
+
         void Toggle()
         {
             int i = lb.SelectedIndex;
