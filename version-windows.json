@@ -1,6 +1,6 @@
 {
- "versionName": "1.15.2",
- "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.1-1.15.2/Instalar-Ol-Producciones-1.15.2.exe",
- "sha256": "abb25e59e3f9dba4624018a3cbeec55d0b8f6d424ced7d50c2afaae045020357",
- "notas": "Se quito la casilla de avisos hablados y toda la voz propia del programa. Las reflexiones se ven en pantalla y las lee el lector de pantalla; sin lector, silencio."
+ "versionName": "1.15.4",
+ "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.4-1.15.4/Instalar-Ol-Producciones-1.15.4.exe",
+ "sha256": "03f21974089bc07a4d21a206fe17b05285d35b4da59946a6b0ef1d4585738a65",
+ "notas": "Botón Copiar URL de la emisora seleccionada, con el mensaje en el cuadro de estado para que lo lea el lector de pantalla. Nada más cambia."
 }
