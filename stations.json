@@ -1,11 +1,19 @@
 [
   {
+    "name": "Amistad FM",
+    "url": "https://jcbroadcast.org:8000/amistadfm"
+  },
+  {
     "name": "ASHX",
     "url": "https://s1.jcbroadcast.org/listen/ashx/radio.mp3"
   },
   {
-    "name": "Corazón Apasionado",
+    "name": "Corazón Apasionado (MCVHost)",
     "url": "https://stream4.mcvhost.com/corazon-apasionado/"
+  },
+  {
+    "name": "Corazón Apasionado (Ol Producciones)",
+    "url": "https://radios.olproducciones.com/listen/corazonapasionado/corazonapasionado"
   },
   {
     "name": "La Más Querida",
@@ -80,8 +88,12 @@
     "url": "https://jcbroadcast.org:8000/regionlatina"
   },
   {
-    "name": "Renuévate FM",
+    "name": "Renuévate FM (MCVHost)",
     "url": "https://stream4.mcvhost.com/renuevate-fm/"
+  },
+  {
+    "name": "Renuévate FM (Ol Producciones)",
+    "url": "https://radios.olproducciones.com/listen/renuevate-fm/renuevatefm"
   },
   {
     "name": "Vanidad Plus",
