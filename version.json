@@ -1,8 +1,8 @@
 {
-  "versionCode": 27,
-  "versionName": "1.21.5",
+  "versionCode": 28,
+  "versionName": "1.21.6",
   "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
   "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "4aaa12a6e5fb57bc1bf25a2dbfe79d0a2b3f95d1384ffeddffb8f263a46690e9",
-  "notas": "Corazón Apasionado y Renuévate FM aparecen dos veces: una con el enlace de MCVHost y otra con el de radios.olproducciones.com. El resto de la lista no cambia."
+  "sha256": "f491bb43632b1ef64266e47826a5b8ad51619233cc33183f152c20e2205166e1",
+  "notas": "Ícono nuevo: dice Ol, con la O mayúscula y la l minúscula. Nada más cambia."
 }
