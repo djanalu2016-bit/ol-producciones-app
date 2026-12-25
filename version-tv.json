@@ -1,6 +1,6 @@
 {
-  "versionName": "1.0.1",
-  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.20-1.14.1/Instalar-Ol-Producciones-TV.exe",
-  "sha256": "aecfebe85aca96445f590af07f2898cbfd31bb6d58c9b8829216e728b40def01",
-  "notas": "Los avisos ya no hablan por el Narrador de Windows: solo por NVDA si está abierto. Si no usas NVDA, la app no habla."
+  "versionName": "1.0.2",
+  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.0.2-tv/Instalar-Ol-Producciones-TV.exe",
+  "sha256": "6d64de2cb50f3149ef135b911b9d496c1c9330206f842261a6dd41a6db2f0dec",
+  "notas": "La actualización automática ya no abre la ventana: se instala sola en segundo plano y no aparece nada. Además, el ícono dice Ol, con la O mayúscula y la l minúscula."
 }
