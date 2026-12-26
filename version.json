@@ -1,8 +1,8 @@
 {
-  "versionCode": 28,
-  "versionName": "1.21.6",
+  "versionCode": 29,
+  "versionName": "1.21.7",
   "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
   "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "f491bb43632b1ef64266e47826a5b8ad51619233cc33183f152c20e2205166e1",
-  "notas": "Ícono nuevo: dice Ol, con la O mayúscula y la l minúscula. Nada más cambia."
+  "sha256": "dfb0c5edaea18e77d9e501a6408693bec090e496e25df7097a30ea34bcd9be6b",
+  "notas": "Botón nuevo Acerca de, que dice la versión y avisa que la app se actualiza sola."
 }
