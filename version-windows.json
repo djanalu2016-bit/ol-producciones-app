@@ -1,6 +1,6 @@
 {
-  "versionName": "1.15.6",
-  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.6-1.15.6/Instalar-Ol-Producciones-1.15.6.exe",
-  "sha256": "c7ecc1b82415ce8ec5ae23412b3493d4e33addd9e8960b8fe9ec2c6ad31d9068",
-  "notas": "Ícono nuevo: dice Ol, con la O mayúscula y la l minúscula. Nada más cambia."
+  "versionName": "1.15.7",
+  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.7-1.15.7/Instalar-Ol-Producciones-1.15.7.exe",
+  "sha256": "30dede282781add467a3b0314159a4d6f97e6e4212403e8ca591fd9cf9bd3b34",
+  "notas": "La actualización ya no vuelve a abrir la app: se instala y queda cerrada."
 }
