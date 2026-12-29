@@ -1,6 +1,6 @@
 {
-  "versionName": "1.15.7",
-  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.7-1.15.7/Instalar-Ol-Producciones-1.15.7.exe",
-  "sha256": "30dede282781add467a3b0314159a4d6f97e6e4212403e8ca591fd9cf9bd3b34",
-  "notas": "La actualización ya no vuelve a abrir la app: se instala y queda cerrada."
+  "versionName": "1.15.8",
+  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.9-1.15.8/Instalar-Ol-Producciones-1.15.8.exe",
+  "sha256": "cd8298b300bb9055eccf09e09eb9652f86b72b7a46959d1fcd06209219f87684",
+  "notas": "Enter o doble clic solo reproducen; con la tecla Menú, Mayúsculas+F10 o clic derecho sale el menú de la emisora, con favoritas y copiar URL."
 }

@@ -1,8 +1,8 @@
 {
-  "versionCode": 29,
-  "versionName": "1.21.7",
-  "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/latest/download/Ol-Producciones.apk",
+  "versionCode": 31,
+  "versionName": "1.21.9",
+  "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.9-1.15.8/Ol-Producciones.apk",
   "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "dfb0c5edaea18e77d9e501a6408693bec090e496e25df7097a30ea34bcd9be6b",
-  "notas": "Botón nuevo Acerca de, que dice la versión y avisa que la app se actualiza sola."
+  "sha256": "0f6a542293ca4c75646af824141744695dc69c402f5b6e4eb18a705cb97def45",
+  "notas": "Tocar una emisora solo la reproduce; mantén pulsada la emisora para el menú de favoritas y copiar URL."
 }
