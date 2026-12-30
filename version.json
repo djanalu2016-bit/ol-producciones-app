@@ -1,8 +1,8 @@
 {
-  "versionCode": 31,
-  "versionName": "1.21.9",
-  "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.9-1.15.8/Ol-Producciones.apk",
-  "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
-  "sha256": "1c6110aa6245da566402c5c5faae485903ecfd36107add8e08e64ee4d1eff384",
-  "notas": "Tocar una emisora solo la reproduce; mantén pulsada la emisora para el menú de favoritas y copiar URL."
+ "versionCode": 33,
+ "versionName": "1.21.11",
+ "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.11-1.15.8/Ol-Producciones-1.21.11.apk",
+ "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
+ "sha256": "35858bb1f66ed638a55950cbb5704ec5fcbfe043dd806a9caae1346033a45195",
+ "notas": "Límite FM Nacional ya reproduce al tocarla. Se agregó OL Radio."
 }

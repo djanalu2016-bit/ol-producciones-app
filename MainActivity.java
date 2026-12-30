@@ -79,6 +79,10 @@ public class MainActivity extends Activity implements RadioService.Listener {
         Button termBtn = bigButton("Términos y privacidad", "#FFFFFF", "#0F1E3D");
         termBtn.setOnClickListener(v -> showTerms(false));
         root.addView(termBtn);
+        Button aboutBtn = bigButton("Acerca de", "#FFFFFF", "#0F1E3D");
+        aboutBtn.setContentDescription("Acerca de. Dice qué versión de la aplicación tienes.");
+        aboutBtn.setOnClickListener(v -> aboutDialog());
+        root.addView(aboutBtn);
         Switch sw = new Switch(this);
         sw.setText("Leer una reflexión al abrir la app");
         sw.setTextSize(20); sw.setTextColor(Color.WHITE);
@@ -130,6 +134,18 @@ public class MainActivity extends Activity implements RadioService.Listener {
             in.close();
             return o.toString("UTF-8");
         } catch (Exception e) { return "No se pudo leer el texto de los términos."; }
+    }
+
+    private void aboutDialog() {
+        String v = "?";
+        try {
+            android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            v = pi.versionName + " (" + pi.versionCode + ")";
+        } catch (Exception e) { }
+        String msg = "Ol Producciones, la app de las emisoras.\nVersión " + v + ".\n\nSe actualiza sola: al abrirla busca si hay una versión nueva y la instala, sin preguntar.";
+        AlertDialog d = new AlertDialog.Builder(this).setTitle("Acerca de Ol Producciones").setMessage(msg).setPositiveButton("Cerrar", null).create();
+        d.show();
+        d.getWindow().getDecorView().announceForAccessibility("Ol Producciones, versión " + v);
     }
 
     private void showTerms(final boolean first) {
@@ -258,38 +274,57 @@ public class MainActivity extends Activity implements RadioService.Listener {
         return h;
     }
 
+    // Ids propios para las acciones de TalkBack. No se usa View.generateViewId():
+    // devuelve numeros bajos (1, 2, 3...) y choca con las acciones de Android
+    // (ACTION_FOCUS 1, ACTION_CLICK 16, ACTION_LONG_CLICK 32...), con lo que un
+    // doble toque normal terminaba copiando la URL en vez de reproducir.
+    private static final int ACC_FAV = 0x4F4C0001;
+    private static final int ACC_COPIAR = 0x4F4C0002;
+
     private void addButtons(List<String[]> items) {
         for (final String[] s : items) {
-            LinearLayout fila = new LinearLayout(this);
-            fila.setOrientation(LinearLayout.HORIZONTAL);
-            fila.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
             final Button bt = bigButton("", "#F7C948", "#0F1E3D");
             bt.setTypeface(Typeface.DEFAULT_BOLD);
             if (s[1].isEmpty()) { bt.setEnabled(false); }
-            bt.setOnClickListener(v -> toggle(s));
-            final int actFav = View.generateViewId();
+            bt.setOnClickListener(v -> playOnly(s));
+            bt.setOnLongClickListener(v -> { opcionesEmisora(s); return true; });
             bt.setAccessibilityDelegate(new View.AccessibilityDelegate() {
                 @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
                     super.onInitializeAccessibilityNodeInfo(host, info);
-                    info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(actFav, isFav(s[0]) ? "Quitar de favoritas" : "Marcar como favorita"));
+                    info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(ACC_FAV, isFav(s[0]) ? "Quitar de favoritas" : "Agregar a favoritas"));
+                    info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(ACC_COPIAR, "Copiar la URL"));
                 }
                 @Override public boolean performAccessibilityAction(View host, int action, Bundle args) {
-                    if (action == actFav) { setFav(s[0], !isFav(s[0])); return true; }
+                    if (action == ACC_FAV) { setFav(s[0], !isFav(s[0])); return true; }
+                    if (action == ACC_COPIAR) { copiarUrl(s); return true; }
                     return super.performAccessibilityAction(host, action, args);
                 }
             });
-            LinearLayout.LayoutParams lpBt = new LinearLayout.LayoutParams(0, -2, 1f); lpBt.topMargin = dp(12);
-            bt.setLayoutParams(lpBt);
-            final Button copiar = bigButton("Copiar URL", "#FFFFFF", "#0F1E3D");
-            copiar.setTextSize(18);
-            copiar.setContentDescription("Copiar la URL de " + s[0]);
-            LinearLayout.LayoutParams lpC = new LinearLayout.LayoutParams(-2, -2); lpC.topMargin = dp(12); lpC.leftMargin = dp(8);
-            copiar.setLayoutParams(lpC);
-            copiar.setOnClickListener(v -> copiarUrl(s));
-            fila.addView(bt);
-            fila.addView(copiar);
-            list.addView(fila); buttons.put(s[0], bt);
+            list.addView(bt);
+            buttons.put(s[0], bt);
         }
+    }
+
+    // Tocar una emisora solo reproduce. Para detenerla está el botón Detener la radio.
+    private void playOnly(String[] s) {
+        if (s[1] == null || s[1].isEmpty()) { anunciar("Esta emisora no tiene enlace todavía."); return; }
+        if (s[0].equals(RadioService.currentName) && (RadioService.state.equals("playing") || RadioService.state.equals("loading"))) {
+            anunciar(s[0] + " ya está sonando. Para detenerla usa el botón Detener la radio.");
+            return;
+        }
+        Intent i = new Intent(this, RadioService.class).setAction(RadioService.ACTION_PLAY).putExtra("name", s[0]).putExtra("url", s[1]);
+        if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+    }
+
+    // Mantener pulsada una emisora abre sus opciones: favoritas y copiar la URL.
+    private void opcionesEmisora(final String[] s) {
+        final boolean fav = isFav(s[0]);
+        final String[] opciones = new String[]{ fav ? "Quitar de favoritas" : "Agregar a favoritas", "Copiar la URL" };
+        new AlertDialog.Builder(this)
+            .setTitle(s[0])
+            .setItems(opciones, (dd, w) -> { if (w == 0) setFav(s[0], !fav); else copiarUrl(s); })
+            .setNegativeButton("Cerrar", null)
+            .show();
     }
 
     // Copia la dirección de la emisora al portapapeles y lo dice por el lector.
@@ -306,15 +341,6 @@ public class MainActivity extends Activity implements RadioService.Listener {
         if (status != null) { status.setText(m); status.announceForAccessibility(m); }
     }
 
-    private void toggle(String[] s) {
-        if (s[0].equals(RadioService.currentName) && !RadioService.state.equals("stopped") && !RadioService.state.equals("error")) {
-            startService(new Intent(this, RadioService.class).setAction(RadioService.ACTION_STOP));
-            return;
-        }
-        Intent i = new Intent(this, RadioService.class).setAction(RadioService.ACTION_PLAY).putExtra("name", s[0]).putExtra("url", s[1]);
-        if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
-    }
-
     private void refresh(String name, String st) {
         String msg;
         if (st.equals("playing")) msg = "Sonando " + name + ".";
@@ -327,7 +353,7 @@ public class MainActivity extends Activity implements RadioService.Listener {
             if (bt == null) continue;
             boolean cur = s[0].equals(name) && (st.equals("playing") || st.equals("loading"));
             if (s[1].isEmpty()) { bt.setText(s[0] + ", enlace pendiente"); bt.setContentDescription(s[0] + ", enlace pendiente, no disponible"); }
-            else if (cur) { bt.setText(s[0] + (st.equals("playing") ? " (sonando)" : " (conectando)")); bt.setContentDescription(s[0] + (st.equals("playing") ? ", sonando. Toca para detener." : ", conectando. Toca para detener.")); }
+            else if (cur) { bt.setText(s[0] + (st.equals("playing") ? " (sonando)" : " (conectando)")); bt.setContentDescription(s[0] + (st.equals("playing") ? ", sonando. Para detenerla usa el botón Detener la radio." : ", conectando. Espera un momento.")); }
             else { bt.setText(s[0]); bt.setContentDescription("Reproducir " + s[0]); }
             if (!s[1].isEmpty() && isFav(s[0])) bt.setContentDescription(bt.getContentDescription() + ", favorita");
         }
