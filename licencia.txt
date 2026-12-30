@@ -1,21 +1,32 @@
-Licencia y condiciones de uso de Ol Producciones
+LICENCIA DE USO DE OL PRODUCCIONES
+Programa propietario. Todos los derechos reservados.
 
-1. Titularidad. Esta aplicación, incluidos su código, su diseño, su nombre y su logotipo, es propiedad de Ol Producciones, cuyos titulares son Osvaldo Luis Ortiz Martínez y Ana Lucía Núñez Iza, de Ecuador, y está protegida por las leyes de derechos de autor. Todos los derechos reservados.
+Titular: OL Producciones, Ecuador.
+Año: 2026.
 
-2. Licencia de uso. Ol Producciones te concede una licencia gratuita, personal, no exclusiva e intransferible para instalar y usar esta aplicación en tus propios dispositivos, solo con fines personales y no comerciales.
+1. Propiedad. Este programa, su código fuente, su diseño, sus textos, sus imágenes, sus audios, sus nombres y sus logotipos son propiedad de OL Producciones y están protegidos por las leyes de derechos de autor y por los tratados internacionales. Esta licencia no cede ni transfiere ningún derecho de propiedad.
 
-3. Lo que no está permitido. No puedes: vender, alquilar ni cobrar por esta aplicación o por copias de ella; modificarla, descompilarla ni crear obras derivadas; quitar o alterar los créditos y avisos de derechos de autor; usarla para actividades ilegales. El código publicado en GitHub se puede leer, pero no se puede usar, copiar, modificar ni distribuir sin permiso escrito de Ol Producciones.
+2. Permiso limitado. OL Producciones autoriza solamente instalar y usar el programa en dispositivos propios, de forma personal y para el fin para el que fue hecho. Nada más. Cualquier otro uso necesita permiso previo y por escrito de OL Producciones.
 
-4. Contenido de terceros. Las emisoras de radio y su audio pertenecen a sus respectivos dueños. Esta aplicación no aloja ni distribuye ese contenido; solo facilita el acceso a fuentes públicas o libres. Cada usuario es responsable de respetar las condiciones de las emisoras.
+3. Prohibiciones. Sin permiso previo y por escrito de OL Producciones, no se puede:
+a) publicar el programa ni su código, en todo o en parte, en ningún sitio, repositorio, tienda de aplicaciones o servicio;
+b) copiarlo ni reproducirlo, salvo la copia que el propio instalador hace al instalarlo en el equipo del usuario;
+c) distribuirlo, compartirlo, venderlo, alquilarlo, prestarlo ni entregarlo a terceros, ni solo ni junto con otros programas;
+d) modificarlo, adaptarlo, traducirlo ni crear obras derivadas;
+e) descompilarlo, desensamblarlo ni extraer su código, salvo en los casos en que la ley lo permita de manera obligatoria;
+f) usarlo con fines comerciales, incluida su inclusión en un producto o servicio que se cobre;
+g) quitar, ocultar o alterar los avisos de autoría, los nombres del programa o las marcas.
 
-5. Sin garantía. La aplicación se ofrece "tal cual", sin garantías de ningún tipo. Ol Producciones no garantiza que funcione sin errores ni interrupciones, ni que el contenido de terceros esté siempre disponible.
+4. Que el código esté a la vista no da derechos. Si el código o el programa están en un repositorio accesible, es solo para consulta, para que las aplicaciones y los sitios funcionen y para cumplir las condiciones del servicio usado. Estar a la vista no autoriza ninguno de los usos del punto 3.
 
-6. Limitación de responsabilidad. En la medida permitida por la ley, Ol Producciones no responde por daños directos o indirectos derivados del uso o la imposibilidad de uso de esta aplicación.
+5. Componentes de terceros. El programa puede incluir componentes y librerías de terceros, que mantienen sus propias licencias. Esas licencias se respetan y este texto no las modifica.
 
-7. Privacidad. Esta aplicación no recopila ni comparte datos personales de sus usuarios. El detalle está en los Términos de uso y privacidad.
+6. Contenido de las emisoras. Las emisoras, sus nombres, sus logos y su audio pertenecen a sus dueños. El programa no aloja ese contenido: solo facilita el acceso a las direcciones públicas que cada emisora publica.
 
-8. Cambios. Estos términos pueden actualizarse con nuevas versiones de la aplicación. La versión vigente se publicará junto con cada actualización.
+7. Sin garantía. El programa se entrega tal cual, sin garantía de ningún tipo. OL Producciones no responde por daños derivados de su uso, en la medida en que la ley lo permita.
 
-9. Ley aplicable. Estos términos se rigen por las leyes de la República del Ecuador.
+8. Vigencia. Esta licencia vale mientras el programa se use conforme a ella. Cualquier uso prohibido la termina de inmediato y obliga a dejar de usar el programa y a borrar todas sus copias.
 
-Última actualización: 5 de diciembre de 2026.
+9. Ley aplicable. Se rige por las leyes de la República del Ecuador.
+
+Contacto: contacto@olproducciones.com
