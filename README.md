@@ -43,4 +43,7 @@ Para publicar: `python make-version.py Ol-Producciones.apk 1.21.9 31 "novedades"
 "Buscar emisoras" consulta el directorio abierto radio-browser.info (solo MP3 y AAC); al tocar un resultado se agrega a la lista. "Favoritos" permite marcar emisoras; las favoritas salen primero. En cada emisora, TalkBack ofrece la acción "Marcar como favorita".
 
 ## Licencia
-Todos los derechos reservados, Ol Producciones. No se puede usar, copiar ni modificar nada de este repositorio sin permiso escrito de Ol Producciones (ver `LICENSE`). El repositorio es público para poder leerse y para que la actualización automática funcione; eso no da derechos de uso. Las versiones entregadas antes con otra licencia siguen con esa licencia para quienes ya las recibieron.
+
+Este proyecto es propiedad de OL Producciones. OL Producciones y Ol Producciones son la misma empresa; a los efectos de esta licencia, las dos grafías se refieren al mismo titular. Todos los derechos reservados.
+
+No se permite publicar, copiar, distribuir, modificar ni usar con fines comerciales sin permiso previo y por escrito de OL Producciones. El texto completo, en español y en inglés, está en [LICENSE](LICENSE).
