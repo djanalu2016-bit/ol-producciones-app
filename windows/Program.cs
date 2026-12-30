@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -89,7 +89,7 @@ namespace OLProducciones
                 updEspera.Start();
                 return;
             }
-            ShowStatus("Instalando la versión " + d.Nombre + ". La app se cerrará y se abrirá sola.");
+            ShowStatus("Instalando la versión " + d.Nombre + ". La app se cerrará sola y no se volverá a abrir.");
             try { Actualizador.Lanzar(ruta); } catch { updBusy = false; ShowStatus("No se pudo iniciar la actualización."); return; }
             Application.Exit();
         }
