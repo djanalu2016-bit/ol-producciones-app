@@ -9,7 +9,7 @@ using Microsoft.Win32;
 static class Instalador
 {
     const string Nombre = "Ol Producciones";
-    const string Version = "1.13.0";
+    const string Version = "1.15.9";
     const string Clave = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\OLProducciones";
     static bool silencio, actualizar;
 
@@ -107,8 +107,8 @@ static class Instalador
             k.SetValue("NoModify", 1, RegistryValueKind.DWord);
             k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
         }
-        if (actualizar) Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = dest, UseShellExecute = true });
-        else Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = dest, UseShellExecute = true });
+        // En una actualización automática no se reabre la app: Ana pidió que no le aparezca la ventana.
+        if (!actualizar) Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = dest, UseShellExecute = true });
         return 0;
     }
 
