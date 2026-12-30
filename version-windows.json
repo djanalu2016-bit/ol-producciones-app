@@ -1,6 +1,6 @@
 {
-  "versionName": "1.15.8",
-  "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.9-1.15.8/Instalar-Ol-Producciones-1.15.8.exe",
-  "sha256": "cd8298b300bb9055eccf09e09eb9652f86b72b7a46959d1fcd06209219f87684",
-  "notas": "Enter o doble clic solo reproducen; con la tecla Menú, Mayúsculas+F10 o clic derecho sale el menú de la emisora, con favoritas y copiar URL."
+ "versionName": "1.15.9",
+ "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.11-1.15.9/Instalar-Ol-Producciones-1.15.9.exe",
+ "sha256": "a058bc0fbc7f09085526d7bcd7401be62f9d6d899cf81164a79636584e111882",
+ "notas": "Se agregó la emisora OL Radio. Quedan 26 emisoras."
 }
