@@ -1,6 +1,6 @@
 {
- "versionName": "1.15.9",
- "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.11-1.15.9/Instalar-Ol-Producciones-1.15.9.exe",
- "sha256": "a058bc0fbc7f09085526d7bcd7401be62f9d6d899cf81164a79636584e111882",
- "notas": "Se agregó la emisora OL Radio. Quedan 26 emisoras."
+ "versionName": "1.15.10",
+ "installer_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.11-1.15.10/Instalar-Ol-Producciones-1.15.10.exe",
+ "sha256": "ac6003d21b93451dbcab0dc18728f3abdb975238132a5672de260c4cd6afd04b",
+ "notas": "El instalador muestra la licencia de OL Producciones y pide aceptación antes de instalar. Deja el texto junto a la app."
 }
