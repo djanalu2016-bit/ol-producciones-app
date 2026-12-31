@@ -1,8 +1,8 @@
 {
- "versionCode": 33,
- "versionName": "1.21.11",
- "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.11-1.15.8/Ol-Producciones-1.21.11.apk",
+ "versionCode": 34,
+ "versionName": "1.21.12",
+ "apk_url": "https://github.com/djanalu2016-bit/ol-producciones-app/releases/download/v1.21.12/Ol-Producciones-1.21.12.apk",
  "apk_b64_url": "https://raw.githubusercontent.com/djanalu2016-bit/ol-producciones-app/main/Ol-Producciones.apk.b64",
- "sha256": "35858bb1f66ed638a55950cbb5704ec5fcbfe043dd806a9caae1346033a45195",
- "notas": "Límite FM Nacional ya reproduce al tocarla. Se agregó OL Radio."
+ "sha256": "f53c29f153f035090debbf3cc1d28faa433179491b4648480ef9ce011c0c894e",
+ "notas": "Tocar la emisora que ya esta sonando la detiene, sin tener que buscar el boton Detener. El toque del lector siempre reproduce o detiene, y ninguna accion propia se queda con ese gesto. Version sugerida por Ashley."
 }

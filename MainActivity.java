@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.*;
 import android.widget.*;
 import org.json.*;
@@ -297,6 +298,10 @@ public class MainActivity extends Activity implements RadioService.Listener {
                 @Override public boolean performAccessibilityAction(View host, int action, Bundle args) {
                     if (action == ACC_FAV) { setFav(s[0], !isFav(s[0])); return true; }
                     if (action == ACC_COPIAR) { copiarUrl(s); return true; }
+                    // El toque normal del lector siempre hace lo mismo que un toque en pantalla:
+                    // reproducir, o detener si es la que está sonando. Así ninguna acción propia
+                    // puede quedarse con ese gesto, que es lo que pasó en la 1.21.9.
+                    if (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK) { bt.performClick(); return true; }
                     return super.performAccessibilityAction(host, action, args);
                 }
             });
@@ -305,13 +310,20 @@ public class MainActivity extends Activity implements RadioService.Listener {
         }
     }
 
-    // Tocar una emisora solo reproduce. Para detenerla está el botón Detener la radio.
+    // Tocar una emisora la reproduce; tocar la que ya está sonando la detiene (sugerencia de
+    // Ashley: antes había que buscar el botón Detener la radio al final de la lista).
+    // Momento en que se detuvo una emisora por tocarla: sirve para que el segundo toque de un
+    // doble toque con el dedo no la vuelva a arrancar enseguida.
+    private long ultimaParada = 0;
+
     private void playOnly(String[] s) {
         if (s[1] == null || s[1].isEmpty()) { anunciar("Esta emisora no tiene enlace todavía."); return; }
         if (s[0].equals(RadioService.currentName) && (RadioService.state.equals("playing") || RadioService.state.equals("loading"))) {
-            anunciar(s[0] + " ya está sonando. Para detenerla usa el botón Detener la radio.");
+            ultimaParada = SystemClock.elapsedRealtime();
+            startService(new Intent(this, RadioService.class).setAction(RadioService.ACTION_STOP));
             return;
         }
+        if (SystemClock.elapsedRealtime() - ultimaParada < 700) return;
         Intent i = new Intent(this, RadioService.class).setAction(RadioService.ACTION_PLAY).putExtra("name", s[0]).putExtra("url", s[1]);
         if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
     }
@@ -353,7 +365,7 @@ public class MainActivity extends Activity implements RadioService.Listener {
             if (bt == null) continue;
             boolean cur = s[0].equals(name) && (st.equals("playing") || st.equals("loading"));
             if (s[1].isEmpty()) { bt.setText(s[0] + ", enlace pendiente"); bt.setContentDescription(s[0] + ", enlace pendiente, no disponible"); }
-            else if (cur) { bt.setText(s[0] + (st.equals("playing") ? " (sonando)" : " (conectando)")); bt.setContentDescription(s[0] + (st.equals("playing") ? ", sonando. Para detenerla usa el botón Detener la radio." : ", conectando. Espera un momento.")); }
+            else if (cur) { bt.setText(s[0] + (st.equals("playing") ? " (sonando)" : " (conectando)")); bt.setContentDescription(s[0] + (st.equals("playing") ? ", sonando. Toca para detener." : ", conectando. Toca para detener.")); }
             else { bt.setText(s[0]); bt.setContentDescription("Reproducir " + s[0]); }
             if (!s[1].isEmpty() && isFav(s[0])) bt.setContentDescription(bt.getContentDescription() + ", favorita");
         }
