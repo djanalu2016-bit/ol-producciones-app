@@ -1,7 +1,0 @@
-bin/
-obj/
-*.pdb
-*.pfx
-*.snk
-*.jks
-*.keystore
