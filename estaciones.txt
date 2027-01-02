@@ -1,2 +1,29 @@
-# nombre clave destino
-prueba clave123 127.0.0.1:19000
+Emisoras de la app Ol Producciones (27)
+
+1. Amistad FM: https://jcbroadcast.org:8000/amistadfm
+2. ASHX: https://s1.jcbroadcast.org/listen/ashx/radio.mp3
+3. Corazón Apasionado (MCVHost): https://stream4.mcvhost.com/corazon-apasionado/
+4. Corazón Apasionado (Ol Producciones): https://radios.olproducciones.com/listen/corazonapasionado/corazonapasionado
+5. La Más Querida: https://streamtotal.net/proxy/querida/stream
+6. La Voz de Crucita: https://stream2.mcvhost.com/lavozdecrucita/
+7. Límite FM Guadalajara: https://radio.serviciosderadio.com/listen/limite_fm_guadalajara/radio.mp3
+8. Límite FM Nacional: https://radio.serviciosderadio.com/listen/limite_fm/radio.mp3
+9. OL Radio: https://olradio.com/ol-radio
+10. Onda Digital FM Costa Rica: https://radio.serviciosderadio.com/listen/onda_digital_fm_costa_rica/radio.aac
+11. Onda Digital FM Guadalajara: https://radio.serviciosderadio.com/listen/onda_digital_fm_guadalajara/radio.mp3
+12. Onda Digital FM Nacional: https://radio.serviciosderadio.com/listen/onda_digital_fm/radio.mp3
+13. Quiteña Stereo: https://streamtotal.net/proxy/wilson/stream
+14. Radio Atómica: https://radioatomica.net/live/
+15. Radio Caracol Ambato 91.3 FM: https://rr5100.globalhost1.com:8122/stream
+16. Radio Centro Ambato 91.7 FM: https://dattavolt.com:8080/stream
+17. Radio Centro Stereo Digital: https://stream.zeno.fm/z3h4kaa6n98uv
+18. Radio Cristo del Consuelo: https://stream.zeno.fm/qxhr822pq7zuv
+19. Radio Paz y Bien: https://s7.myradiostream.com/59906/listen.mp3
+20. Radio Perla Guadalajara: https://one.cloudstreaming.eu/proxy/perlaguadalajara/stream
+21. Radio Sarape: https://radio1.serviciosderadio.com/listen/radiosarape/radio.mp3
+22. Radio Toquilla Plus: https://one.cloudstreaming.eu/proxy/radiomalchingui/stream
+23. Radio Tuya: https://radiotuya.net/envivo/
+24. Región Latina: https://jcbroadcast.org:8000/regionlatina
+25. Renuévate FM (MCVHost): https://stream4.mcvhost.com/renuevate-fm/
+26. Renuévate FM (Ol Producciones): https://radios.olproducciones.com/listen/renuevate-fm/renuevatefm
+27. Vanidad Plus: https://one.cloudstreaming.eu/proxy/vanidadfm/stream
