@@ -1,0 +1,2 @@
+# nombre clave destino
+prueba clave123 127.0.0.1:19000
