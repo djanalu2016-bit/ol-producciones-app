@@ -1,0 +1,5 @@
+payload.zip
+bin/
+obj/
+out/
+*.exe
